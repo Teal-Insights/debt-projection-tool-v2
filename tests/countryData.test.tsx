@@ -27,7 +27,7 @@ const auditedOctoberRoster = 'ABW AGO AND ARE ARG ARM ATG AUS AUT AZE BDI BEL BE
 
 describe('production WEO loader and selector membership', () => {
   it('retains exactly the independently audited October six-year roster', () => {
-    expect(SELECTABLE_COUNTRIES.map(country => country.iso)).toEqual(auditedOctoberRoster);
+    expect(SELECTABLE_COUNTRIES.map(country => country.iso).sort()).toEqual(auditedOctoberRoster);
     expect(WEO_METADATA.selectable_country_count).toBe(169);
     expect(WEO_METADATA.country_count).toBe(191);
     expect(WEO_METADATA.source_country_count).toBe(197);
@@ -37,6 +37,19 @@ describe('production WEO loader and selector membership', () => {
     expect(SELECTABLE_COUNTRIES.some(country => ['alb', 'sen', 'nru', 'ven'].includes(country.iso))).toBe(false);
     expect(getCountry('kos').iso).toBe('kos');
     expect(getCountry('srb').iso).toBe('srb');
+  });
+
+  it('preserves alphabetical selector order without reordering frozen source rows', () => {
+    const names = SELECTABLE_COUNTRIES.map(country => country.name);
+    expect(names).toEqual([...names].sort((left, right) => left.localeCompare(right, 'en')));
+    expect(rawCountries.map(country => country.iso))
+      .toEqual(rawCountries.map(country => country.iso).sort());
+    expect(SELECTABLE_COUNTRIES[0].iso).toBe('dza');
+    expect(SELECTABLE_COUNTRIES[0].fxShareDefault?.kind).toBe('observed');
+    const app = renderToStaticMarkup(<App />);
+    expect(app).toContain('Algeria');
+    expect(app).toContain('Sourced DSA default');
+    expect(app).not.toContain('FX-share coverage unavailable');
   });
 
   it.each(SELECTABLE_COUNTRIES)('selects and resets $iso through the production path', country => {
@@ -124,6 +137,32 @@ describe('production WEO loader and selector membership', () => {
     growth.defaults.realGdpGrowth = -100;
     growth.yearlyDefaults!.realGdpGrowth[0] = -100;
     expect(isSelectableCountry(growth)).toBe(false);
+  });
+
+  it('rejects a negative gross-debt endpoint that the engine would floor, and allows a terminal zero', () => {
+    const country = rawCountry();
+    country.startingDebtPct = 100;
+    country.historical = HISTORICAL_YEARS.map(year => ({ year, debtPct: 100 }));
+    country.baselineProjection = PROJECTION_YEARS.map(year => ({ year, debtPct: 100 }));
+    country.baselineProjection[5].debtPct = -1;
+    country.defaults.realGdpGrowth = 0;
+    country.defaults.primaryBalance = 0;
+    country.defaults.realInterestRate = 0;
+    country.yearlyDefaults!.realGdpGrowth = [0, 0, 0, 0, 0, 0];
+    country.yearlyDefaults!.realInterestRate = [0, 0, 0, 0, 0, 0];
+    country.yearlyDefaults!.primaryBalance = [0, 0, 0, 0, 0, 101];
+    expect(isSelectableCountry(country)).toBe(false);
+    expect(loadCountries([country])).toEqual([]);
+
+    country.baselineProjection[5].debtPct = 0;
+    country.yearlyDefaults!.primaryBalance[5] = 100;
+    expect(isSelectableCountry(country)).toBe(true);
+    const terminalZero = loadCountries([country])[0];
+    const result = recompute({ country: terminalZero, sliders: buildInitialSliders(terminalZero) });
+    expect(result.endOfHorizon.debtPct).toBe(0);
+
+    country.historical[0].debtPct = -1;
+    expect(isSelectableCountry(country)).toBe(false);
   });
 
   it('rejects malformed windows, scalar drift, nonfinite anchors and duplicate codes', () => {

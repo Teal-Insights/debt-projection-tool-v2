@@ -8,6 +8,7 @@ Normal generation always emits all five six-year arrays, with explicit nulls.
 """
 from __future__ import annotations
 import argparse
+from datetime import datetime
 import hashlib
 import json
 import math
@@ -72,6 +73,8 @@ def derived_rate(previous_debt: Any, debt: Any, growth: Any, balance: Any,
         status = "missing_input"
     elif previous_debt <= 0:
         status = "nonpositive_previous_debt"
+    elif debt < 0:
+        status = "negative_published_debt"
     elif growth <= -100:
         status = "nonpositive_growth_factor"
     else:
@@ -101,7 +104,9 @@ def read_source(path: Path, expected_sha: str, vintage: str,
         require(workbook.sheetnames == contract["sheet_names"], "Workbook sheet schema drift")
         title_sheet = workbook[contract["title_sheet"]]
         require(title_sheet["B8"].value == contract["title"], "Workbook title/vintage mismatch")
-        require(title_sheet["I3"].value.isoformat() == contract["title_date"], "Title-date drift")
+        title_date = title_sheet["I3"].value
+        require(isinstance(title_date, datetime), "Missing or invalid workbook title-date cell I3")
+        require(title_date.isoformat() == contract["title_date"], "Title-date drift")
         sheet = workbook["Countries"]
         iterator = sheet.iter_rows(values_only=True)
         headers = list(next(iterator))
@@ -174,11 +179,21 @@ def selectable(country: dict[str, Any] | None) -> bool:
     finite = lambda value: type(value) in (int, float) and math.isfinite(value)
     return (all(finite(value) for value in country["defaults"].values()) and
             [item["year"] for item in country["historical"]] == list(HISTORICAL) and
-            all(finite(item["debtPct"]) for item in country["historical"]) and
+            all(finite(item["debtPct"]) and item["debtPct"] >= 0 for item in country["historical"]) and
             [item["year"] for item in country["baselineProjection"]] == list(PROJECTION) and
-            all(finite(item["debtPct"]) for item in country["baselineProjection"]) and
+            all(finite(item["debtPct"]) and item["debtPct"] >= 0 for item in country["baselineProjection"]) and
             all(len(country["yearlyDefaults"][key]) == 6 and
                 all(finite(value) for value in country["yearlyDefaults"][key]) for key in SLIDERS))
+
+def legacy_ui_selectable(country: dict[str, Any]) -> bool:
+    """Reproduce the archived April App.tsx filter, independently of new rules."""
+    yearly = country.get("yearlyDefaults")
+    baseline = country.get("baselineProjection", [])
+    if not isinstance(yearly, dict) or not isinstance(baseline, list) or len(baseline) < 6:
+        return False
+    return all(isinstance(yearly.get(key), list) and len(yearly[key]) == 6 and
+               all(value is not None for value in yearly[key]) for key in SLIDERS)
+
 
 def legacy_verification(countries: list[Any], reference: dict[str, Any]) -> dict[str, Any]:
     actual = {country["iso"]: country for country in countries}
@@ -257,6 +272,8 @@ def generate(args: argparse.Namespace) -> list[Path]:
                 reasons.append("nonpositive_2025_debt_anchor")
             if len(country["historical"]) != 4:
                 reasons.append("incomplete_historical_debt")
+            if any(item["debtPct"] < 0 for item in country["historical"]):
+                reasons.append("negative_historical_debt")
             if len(country["baselineProjection"]) != 6:
                 reasons.append("incomplete_published_debt_projection")
         if any(item["status"] != "valid" for item in rates):
@@ -271,6 +288,12 @@ def generate(args: argparse.Namespace) -> list[Path]:
                        "reporting_year_raw": {indicator: series[indicator]["START_END_MONTHS_OF_REPORTING_YEAR"] for indicator in INDICATORS},
                        "source_changes": changes,
                        "fx_join": {"current": fx_outcome(iso, fx), "previous": fx_outcome(iso, fx) if previous_country else None}})
+    previous_recomputed = {row["iso"] for row in ledger if row["previous_selectable"]}
+    previous_archived_ui = {iso for iso, country in prior.items() if legacy_ui_selectable(country)}
+    require(previous_recomputed == previous_archived_ui,
+            "Previous selection membership differs from archived April production filter: "
+            f"new-only={sorted(previous_recomputed - previous_archived_ui)}, "
+            f"archived-only={sorted(previous_archived_ui - previous_recomputed)}")
     compatibility = None
     if args.legacy_reference:
         require(args.precision == "legacy" and args.vintage == "2026-04", "Legacy reference requires April legacy mode")
@@ -298,7 +321,10 @@ def generate(args: argparse.Namespace) -> list[Path]:
     summary = {"source_country_count": len(source), "anchor_country_count": len(countries),
                "selectable_country_count": eligible_count,
                "selectable_iso": [row["iso"] for row in ledger if row["selectable"]],
-               "previous_selectable_country_count": sum(row["previous_selectable"] for row in ledger),
+               "previous_selectable_country_count": len(previous_recomputed),
+               "previous_selectable_iso": sorted(previous_recomputed),
+               "previous_archived_ui_selectable_iso": sorted(previous_archived_ui),
+               "previous_membership_matches_archived_ui_filter": previous_recomputed == previous_archived_ui,
                "added_selectable_iso": [row["iso"] for row in ledger if row["selectable"] and not row["previous_selectable"]],
                "removed_selectable_iso": [row["iso"] for row in ledger if row["previous_selectable"] and not row["selectable"]],
                "nonpositive_denominator_or_growth_guard_count": sum(item["status"] in ("nonpositive_previous_debt", "nonpositive_growth_factor") for row in ledger for item in row["derived_rates"]),
@@ -308,7 +334,8 @@ def generate(args: argparse.Namespace) -> list[Path]:
                Path("data/weo-latest-base.json"): json_bytes(payload),
                vintage_dir / "coverage-ledger.json": json_bytes({"_meta": {"vintage": args.vintage,
                    "source_sha256": contract["sha256"], "precision": args.precision,
-                   "fx_dataset_sha256": sha256(args.fx_share) if args.fx_share else None},
+                   "fx_dataset_sha256": sha256(args.fx_share) if args.fx_share else None,
+                   "fx_comparison_basis": "Current and previous selection outcomes use the same unchanged FX dataset snapshot identified by fx_dataset_sha256; previous is not an independent historical FX series."},
                    "summary": summary, "countries": ledger})}
     caveats = [f"IMF WEO {contract['title']}; source SHA256 {contract['sha256']}",
                f"{len(source)} source economies; {len(countries)} have a 2025 debt anchor; {eligible_count} selectable for 2026–2031.",

@@ -68,13 +68,13 @@ export function isSelectableCountry(country: RawCountry): country is CountryStat
   if (!Array.isArray(country.historical) ||
       country.historical.length !== HISTORICAL_YEARS.length ||
       !country.historical.every((point, index) =>
-        point.year === HISTORICAL_YEARS[index] && finite(point.debtPct)) ||
+        point.year === HISTORICAL_YEARS[index] && finite(point.debtPct) && point.debtPct >= 0) ||
       country.historical[3].debtPct !== country.startingDebtPct) return false;
   if (!Array.isArray(country.baselineProjection) ||
       country.baselineProjection.length !== HORIZON_YEARS ||
       !country.baselineProjection.every((point, index) =>
         point.year === PROJECTION_YEARS[index] && finite(point.debtPct) &&
-        (index === HORIZON_YEARS - 1 || point.debtPct > 0))) return false;
+        (index === HORIZON_YEARS - 1 ? point.debtPct >= 0 : point.debtPct > 0))) return false;
   return SLIDER_KEYS.every(key => {
     const values = yearly[key];
     return Array.isArray(values) && values.length === HORIZON_YEARS &&
@@ -98,7 +98,9 @@ export function loadCountries(rawCountries: RawCountry[]): CountryState[] {
     applyFxShareDefault(country, getFxShareDefault(country.iso)));
 }
 
-export const SELECTABLE_COUNTRIES = loadCountries(data.countries);
+// Keep reproducible source rows ISO-sorted while preserving alphabetical UI order.
+export const SELECTABLE_COUNTRIES = loadCountries(data.countries)
+  .sort((left, right) => left.name.localeCompare(right.name, 'en'));
 if (SELECTABLE_COUNTRIES.length === 0 ||
     (WEO_METADATA.selectable_country_count !== undefined &&
      WEO_METADATA.selectable_country_count !== SELECTABLE_COUNTRIES.length)) {

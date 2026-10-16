@@ -368,7 +368,7 @@
       "bytes": 5480592,
       "dataset": "IMF.RES:WEO(9.0.0)",
       "frozen_path": "data/weo/2026-10/WEOOct2026all.xlsx",
-      "http_headers": "HTTP/2 200 \ncontent-type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet\ncontent-security-policy: frame-ancestors 'self'\nx-frame-options: SAMEORIGIN\nx-download-options: noopen\nx-content-type-options: nosniff\nreferrer-policy: same-origin\nx-xss-protection: 1\npragma: no-cache\nx-correlation-id: 56a49ee6-e0ad-44d2-a7af-96df7b39bb23\ncontent-disposition: attachment; filename=\"WEOOct2026all.xlsx\"\ncache-control: no-cache, no-store\nexpires: Fri, 16 Oct 2026 16:38:03 GMT\ndate: Fri, 16 Oct 2026 16:38:03 GMT\nalt-svc: h3=\":443\"; ma=93600\nstrict-transport-security: max-age=31536000\nakamai-grn: 0.d0403617.1792168680.9026477\n\n",
+      "http_headers": "HTTP/2 200 \ncontent-type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet\ncontent-disposition: attachment; filename=\"WEOOct2026all.xlsx\"\ndate: Fri, 16 Oct 2026 16:38:03 GMT\n",
       "publication_date": "2026-10-13T02:00:00Z",
       "retrieval_note": "Verified official IMF full database download.",
       "retrieved_at": "2026-10-16T16:38:04.520500+00:00",

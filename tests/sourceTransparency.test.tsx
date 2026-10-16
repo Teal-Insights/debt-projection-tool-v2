@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import App from '../src/App';
-import { SELECTABLE_COUNTRIES, WEO_VINTAGE_DATE } from '../src/countryData';
+import { WEO_VINTAGE_DATE } from '../src/countryData';
 import { FanChart } from '../src/components/FanChart';
 import { InputProvenanceNote } from '../src/components/InputProvenanceNote';
 import { MethodologyPage } from '../src/components/MethodologyPage';
@@ -182,14 +182,7 @@ describe('scenario-screen provenance wiring', () => {
     expect(html.match(/Published WEO default/g)).toHaveLength(2);
     expect(html).toContain('WEO-derived default');
     expect(html).toContain('Explicit calculation assumption: 0.0%');
-    const firstFxDefault = SELECTABLE_COUNTRIES[0].fxShareDefault!;
-    expect(html).toContain(
-      firstFxDefault.kind === 'fallback'
-        ? 'FX-share coverage unavailable'
-        : firstFxDefault.observedZero
-          ? 'Observed DSA value: 0.0%'
-          : 'Sourced DSA default',
-    );
+    expect(html).toContain('Sourced DSA default');
     expect(html).toContain('No probability or');
     expect(html).toContain('forecast-uncertainty bands');
   });

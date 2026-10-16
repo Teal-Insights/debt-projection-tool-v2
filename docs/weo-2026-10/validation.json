@@ -5,7 +5,7 @@
   "python_tests_passed": 9,
   "april_reproduction_comparisons_passed": 1842,
   "october_builds_byte_identical": true,
-  "typescript_tests_passed": 207,
+  "typescript_tests_passed": 209,
   "all_selectable_countries_actual_engine_reset_tested": 169,
   "npm_build": "passed",
   "fx_share_rebuild": "byte unchanged",
@@ -24,7 +24,8 @@
       "USA",
       "JPN",
       "LKA",
-      "ABW"
+      "ABW",
+      "DZA"
     ],
     "usa_start_2025_pct": 124.377,
     "usa_end_2031_pct": 145.033,
@@ -37,7 +38,17 @@
     "historical_boundary": "pre2026 mixed actual/estimate/projection disclosure preserved",
     "methodology_source_url": "exact October workbook and separate latest DataMapper labels",
     "console_errors_or_warnings": 0,
-    "relative_assets": "rendered successfully"
+    "relative_assets": "rendered successfully",
+    "default_country": "DZA Algeria with sourced FX share1%",
+    "common_searches": [
+      "Korea",
+      "T\u00fcrkiye",
+      "Netherlands",
+      "China",
+      "Iran"
+    ],
+    "app_console_errors_or_warnings": 0,
+    "unrelated_extension_errors": "Zotero Chrome extension connection errors observed; no app origin errors"
   },
   "website": {
     "base": "705e837",
@@ -50,5 +61,14 @@
     "console_errors_or_warnings": 0,
     "live_form_post": "held for publication-stage checks; no form sent"
   },
-  "publication": "candidate local only; no public branch push, PR, main push or deploy"
+  "publication": "candidate local only; no public branch push, PR, main push or deploy",
+  "generated_files_match_candidate_hashes": true,
+  "previous_selection_membership_matches_archived_ui_filter": true,
+  "council_repairs": [
+    "Negative final gross debt rejected; observed terminal zero remains valid",
+    "Alphabetical country display restored; frozen source remains ISO sorted",
+    "Typed title date, fixed FX comparison basis and exact archived UI membership proof",
+    "Public docs/privacy scan clean and public HTTP trace headers removed",
+    "Deployment gates precede every public push"
+  ]
 }

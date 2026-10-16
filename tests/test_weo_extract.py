@@ -105,10 +105,33 @@ class WorkbookContractTests(unittest.TestCase):
         self.assertTrue(all(len(country["yearlyDefaults"][key]) == 6 for key in extract.SLIDERS))
         self.assertEqual(country["defaults"]["realInterestRate"], rates[0]["value"])
         self.assertEqual(meta["country_count"], 2)
+        # This raw terminal debt identity implies r=0, but the unchanged engine
+        # floors debt to zero. It must be excluded before reaching that engine.
+        series = source["kos"]
+        series["GGXWDG_NGDP"][2031] = -1
+        series["NGDP_RPCH"][2031] = 0
+        series["GGXONLB_NGDP"][2031] = 101
+        self.assertEqual((((-1 + 101) * 1 / 100) - 1) * 100, 0)
+        negative, rates = extract.make_country("kos", series, "full")
+        self.assertEqual(rates[-1]["status"], "negative_published_debt")
+        self.assertIsNone(rates[-1]["value"])
+        self.assertFalse(extract.selectable(negative))
+        negative["yearlyDefaults"]["realInterestRate"][-1] = 0
+        self.assertFalse(extract.selectable(negative))
+        # Terminal observed zero is valid; a negative earlier historical value
+        # independently fails selection even with complete projection inputs.
+        series["GGXWDG_NGDP"][2031] = 0
+        series["GGXONLB_NGDP"][2031] = 100
+        zero, _ = extract.make_country("kos", series, "full")
+        self.assertTrue(extract.selectable(zero))
+        zero["historical"][0]["debtPct"] = -1
+        self.assertFalse(extract.selectable(zero))
+        self.assertTrue(extract.legacy_ui_selectable(zero))
 
     def test_hash_title_header_types_units_duplicates_and_roster_are_strict(self):
         mutations = [
             lambda: setattr(self.book.worksheets[0]["B8"], "value", "April 2026"),
+            lambda: setattr(self.book.worksheets[0]["I3"], "value", None),
             lambda: setattr(self.sheet.cell(1, self.column(2026)), "value", "2026"),
             lambda: setattr(self.sheet.cell(2, self.column("UNIT")), "value", "Percent of GDP"),
             lambda: self.sheet.append([cell.value for cell in self.sheet[2]]),
@@ -204,6 +227,10 @@ class FrozenSourceTests(unittest.TestCase):
             self.assertEqual(outputs[0], outputs[1])
             ledger = json.loads(outputs[0]["data/weo/2026-10/coverage-ledger.json"])
             self.assertEqual(ledger["summary"]["selectable_country_count"], 169)
+            self.assertTrue(ledger["summary"]["previous_membership_matches_archived_ui_filter"])
+            self.assertEqual(ledger["summary"]["previous_selectable_iso"],
+                             ledger["summary"]["previous_archived_ui_selectable_iso"])
+            self.assertIn("same unchanged FX dataset snapshot", ledger["_meta"]["fx_comparison_basis"])
             self.assertEqual(ledger["summary"]["nonpositive_denominator_or_growth_guard_count"], 0)
             self.assertEqual(ledger["summary"]["added_selectable_iso"], ["bol","lka","smr","zmb"])
             self.assertEqual(ledger["summary"]["removed_selectable_iso"], ["alb","kwt","sdn","sen","ssd"])
