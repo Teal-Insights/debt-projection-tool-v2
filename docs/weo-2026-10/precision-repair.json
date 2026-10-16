@@ -1,0 +1,19 @@
+{
+  "base": "abfb168",
+  "change": "Full-precision derived rates only; source values, guards, method and selection unchanged",
+  "before_max_drift_pp": [
+    0.0017139350712227497,
+    "jpn",
+    2029
+  ],
+  "after_max_drift_pp": [
+    8.526512829121202e-14,
+    "bhr",
+    2030
+  ],
+  "max_rate_change_pp": 0.0004997405293138968,
+  "null_or_outlier_status_changes": [],
+  "rate_cells_changed": 1031,
+  "prior_source_reproduction_checks": 1842,
+  "prior_source_reproduction_result": "passed"
+}

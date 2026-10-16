@@ -8,12 +8,12 @@
     "indicators": {
       "realGdpGrowth": "WEO NGDP_RPCH (real GDP, % change), baselineYear value",
       "primaryBalance": "WEO GGXONLB_NGDP (% of GDP), baselineYear value",
-      "realInterestRate": "Implicit effective real rate \u2014 back-solved from r = (d_t + pb) \u00d7 (1+g/100) / d_{t-1} - 1 using WEO GGXWDG_NGDP at baselineYear and the previously-extracted g/pb/d_{t-1}. Clamped to [-20%, +50%]; outliers set null.",
+      "realInterestRate": "Implicit effective real rate — back-solved from r = (d_t + pb) × (1+g/100) / d_{t-1} - 1 using WEO GGXWDG_NGDP at baselineYear and the previously-extracted g/pb/d_{t-1}. Clamped to [-20%, +50%]; outliers set null.",
       "realFxAppreciation": "Default 0 (WEO does not publish forward real FX appreciation); curate per-country in v3+",
       "fcuShare": "Base WEO extract placeholder 0 only. At runtime the DSA adapter replaces it with an observed value or a separately tagged 0% calculation fallback when reviewed source coverage is missing.",
       "startingDebtPct": "WEO GGXWDG_NGDP at (baselineYear-1)",
       "historical": "WEO GGXWDG_NGDP from (baselineYear-4) to (baselineYear-1)",
-      "baselineProjection": "WEO GGXWDG_NGDP year-by-year from baselineYear (2026) to last published projection year (2031). This is WEO's own debt-to-GDP path \u2014 used as the chart's baseline line. The user's projection line is recomputed from sliders by the engine.",
+      "baselineProjection": "WEO GGXWDG_NGDP year-by-year from baselineYear (2026) to last published projection year (2031). This is WEO's own debt-to-GDP path — used as the chart's baseline line. The user's projection line is recomputed from sliders by the engine.",
       "yearlyDefaults": "Per-year slider defaults across the projection horizon. Each indicator (realGdpGrowth, realInterestRate, primaryBalance, realFxAppreciation, fcuShare) is an array of length horizon_years (6 for v2). r_t is back-solved year-by-year from WEO's published d_t using the debt-dynamics identity, so engine(yearlyDefaults) matches WEO baselineProjection exactly at every year (when all inputs are present)."
     },
     "country_summary": {
@@ -108,7 +108,7 @@
       "defaults": {
         "realGdpGrowth": 3.409,
         "primaryBalance": 0.212,
-        "realInterestRate": 1.744,
+        "realInterestRate": 1.74380820928155,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -148,12 +148,12 @@
           3.177
         ],
         "realInterestRate": [
-          1.744,
-          1.507,
-          1.698,
-          1.718,
-          1.872,
-          1.88
+          1.74380820928155,
+          1.5071190337601736,
+          1.697602757287675,
+          1.7180419895476584,
+          1.872082036487721,
+          1.8801505832013454
         ],
         "primaryBalance": [
           0.212,
@@ -207,7 +207,7 @@
       "defaults": {
         "realGdpGrowth": 3.777,
         "primaryBalance": -9.435,
-        "realInterestRate": -4.633,
+        "realInterestRate": -4.633100815021529,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -247,12 +247,12 @@
           2.627
         ],
         "realInterestRate": [
-          -4.633,
-          0.44,
-          -0.394,
-          -1.233,
-          -0.807,
-          -0.528
+          -4.633100815021529,
+          0.44024544025422774,
+          -0.39400978473583814,
+          -1.2328065350129314,
+          -0.8070390742177302,
+          -0.5275081493808509
         ],
         "primaryBalance": [
           -9.435,
@@ -306,7 +306,7 @@
       "defaults": {
         "realGdpGrowth": 2.1,
         "primaryBalance": 2.701,
-        "realInterestRate": 3.668,
+        "realInterestRate": 3.6678125619179713,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -346,12 +346,12 @@
           1.5
         ],
         "realInterestRate": [
-          3.668,
-          7.051,
-          8.848,
-          8.969,
-          9.187,
-          9.368
+          3.6678125619179713,
+          7.050739499393854,
+          8.848098118528958,
+          8.968867601778996,
+          9.187298002414224,
+          9.367746692172796
         ],
         "primaryBalance": [
           2.701,
@@ -405,7 +405,7 @@
       "defaults": {
         "realGdpGrowth": 2.294,
         "primaryBalance": 1.291,
-        "realInterestRate": 5.402,
+        "realInterestRate": 5.402034261659283,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -445,12 +445,12 @@
           3.091
         ],
         "realInterestRate": [
-          5.402,
-          6.84,
-          6.146,
-          5.739,
-          4.614,
-          4.752
+          5.402034261659283,
+          6.839666666666666,
+          6.146444120559824,
+          5.739314148073027,
+          4.613697240245385,
+          4.75163278062789
         ],
         "primaryBalance": [
           1.291,
@@ -504,7 +504,7 @@
       "defaults": {
         "realGdpGrowth": 2.593,
         "primaryBalance": 1.442,
-        "realInterestRate": -0.084,
+        "realInterestRate": -0.08420893553569009,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -544,12 +544,12 @@
           2.514
         ],
         "realInterestRate": [
-          -0.084,
-          1.767,
-          2.011,
-          1.483,
-          1.125,
-          0.797
+          -0.08420893553569009,
+          1.7665030534580684,
+          2.011299273095335,
+          1.4827663813205216,
+          1.1250483272569722,
+          0.7970351356271443
         ],
         "primaryBalance": [
           1.442,
@@ -603,7 +603,7 @@
       "defaults": {
         "realGdpGrowth": 3.5,
         "primaryBalance": 1.885,
-        "realInterestRate": -6.825,
+        "realInterestRate": -6.825385065557654,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -643,12 +643,12 @@
           3.04
         ],
         "realInterestRate": [
-          -6.825,
-          3.858,
-          -0.373,
-          2.489,
-          2.04,
-          3.407
+          -6.825385065557654,
+          3.858251881728081,
+          -0.3728405277541036,
+          2.4890646307606623,
+          2.039848803101818,
+          3.40663078423582
         ],
         "primaryBalance": [
           1.885,
@@ -702,7 +702,7 @@
       "defaults": {
         "realGdpGrowth": 5.3,
         "primaryBalance": -1.359,
-        "realInterestRate": 5.881,
+        "realInterestRate": 5.880639232104556,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -742,12 +742,12 @@
           4.951
         ],
         "realInterestRate": [
-          5.881,
-          6.047,
-          5.908,
-          4.624,
-          3.863,
-          3.401
+          5.880639232104556,
+          6.047098074870538,
+          5.908118360412429,
+          4.624081670398139,
+          3.862939798204046,
+          3.401058970524984
         ],
         "primaryBalance": [
           -1.359,
@@ -801,7 +801,7 @@
       "defaults": {
         "realGdpGrowth": 2.25,
         "primaryBalance": 5.363,
-        "realInterestRate": 5.502,
+        "realInterestRate": 5.502334868948622,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -841,12 +841,12 @@
           1.329
         ],
         "realInterestRate": [
-          5.502,
-          5.038,
-          5.118,
-          5.139,
-          5.064,
-          4.726
+          5.502334868948622,
+          5.037671163770918,
+          5.11840860065409,
+          5.139107805339349,
+          5.0638911435254785,
+          4.725987087660655
         ],
         "primaryBalance": [
           5.363,
@@ -900,7 +900,7 @@
       "defaults": {
         "realGdpGrowth": 2.009,
         "primaryBalance": -1.341,
-        "realInterestRate": -1.451,
+        "realInterestRate": -1.4509310081316618,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -940,12 +940,12 @@
           2.325
         ],
         "realInterestRate": [
-          -1.451,
-          -0.362,
-          -0.258,
-          -0.059,
-          0.059,
-          0.096
+          -1.4509310081316618,
+          -0.362265534603623,
+          -0.2582243322739153,
+          -0.059217249361898094,
+          0.05926849380553101,
+          0.09624466543198817
         ],
         "primaryBalance": [
           -1.341,
@@ -999,7 +999,7 @@
       "defaults": {
         "realGdpGrowth": 0.682,
         "primaryBalance": -2.7,
-        "realInterestRate": -0.748,
+        "realInterestRate": -0.7476836495098893,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -1039,12 +1039,12 @@
           0.785
         ],
         "realInterestRate": [
-          -0.748,
-          -0.99,
-          -0.387,
-          -0.308,
-          -0.214,
-          -0.031
+          -0.7476836495098893,
+          -0.9902288848263274,
+          -0.38740461700401685,
+          -0.308382582114608,
+          -0.21432440136829323,
+          -0.03110160540769069
         ],
         "primaryBalance": [
           -2.7,
@@ -1098,7 +1098,7 @@
       "defaults": {
         "realGdpGrowth": 2.217,
         "primaryBalance": 2.466,
-        "realInterestRate": 14.292,
+        "realInterestRate": 14.29151323828921,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -1138,12 +1138,12 @@
           2.528
         ],
         "realInterestRate": [
-          14.292,
-          6.84,
-          3.189,
-          4.022,
-          4.294,
-          5.402
+          14.29151323828921,
+          6.840352442249187,
+          3.1894645964596346,
+          4.021560606060626,
+          4.294314251280484,
+          5.401995510998048
         ],
         "primaryBalance": [
           2.466,
@@ -1197,7 +1197,7 @@
       "defaults": {
         "realGdpGrowth": 2.1,
         "primaryBalance": 3.72,
-        "realInterestRate": 4.596,
+        "realInterestRate": 4.595676327520559,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -1237,12 +1237,12 @@
           1.5
         ],
         "realInterestRate": [
-          4.596,
-          4.664,
-          4.571,
-          3.889,
-          3.79,
-          3.724
+          4.595676327520559,
+          4.664129814848295,
+          4.570630207220683,
+          3.8892055330772113,
+          3.79022186694018,
+          3.723759921408387
         ],
         "primaryBalance": [
           3.72,
@@ -1296,7 +1296,7 @@
       "defaults": {
         "realGdpGrowth": -0.499,
         "primaryBalance": -3.504,
-        "realInterestRate": 0.339,
+        "realInterestRate": 0.338864842527431,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -1336,12 +1336,12 @@
           3.256
         ],
         "realInterestRate": [
-          0.339,
-          4.676,
-          3.773,
-          3.334,
-          3.239,
-          3.317
+          0.338864842527431,
+          4.676215725912303,
+          3.7731386539121115,
+          3.3336359060402554,
+          3.2394710484739075,
+          3.31665342290266
         ],
         "primaryBalance": [
           -3.504,
@@ -1395,7 +1395,7 @@
       "defaults": {
         "realGdpGrowth": 4.693,
         "primaryBalance": -2.0,
-        "realInterestRate": -0.876,
+        "realInterestRate": -0.8762800418718686,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -1435,12 +1435,12 @@
           6.07
         ],
         "realInterestRate": [
-          -0.876,
-          2.198,
-          3.354,
-          2.797,
-          2.7,
-          2.329
+          -0.8762800418718686,
+          2.1976342321219366,
+          3.3540928864283837,
+          2.7974785105349342,
+          2.69993352347051,
+          2.3289327180086916
         ],
         "primaryBalance": [
           -2.0,
@@ -1494,7 +1494,7 @@
       "defaults": {
         "realGdpGrowth": 2.465,
         "primaryBalance": 4.123,
-        "realInterestRate": 1.816,
+        "realInterestRate": 1.8158886448285783,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -1534,12 +1534,12 @@
           2.0
         ],
         "realInterestRate": [
-          1.816,
-          1.844,
-          2.261,
-          1.99,
-          2.212,
-          2.218
+          1.8158886448285783,
+          1.8442981266546976,
+          2.2613601636145786,
+          1.9899470247628281,
+          2.211860006231192,
+          2.2176773964076135
         ],
         "primaryBalance": [
           4.123,
@@ -1593,7 +1593,7 @@
       "defaults": {
         "realGdpGrowth": 1.22,
         "primaryBalance": 1.036,
-        "realInterestRate": 4.416,
+        "realInterestRate": 4.41622769342449,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -1633,12 +1633,12 @@
           0.918
         ],
         "realInterestRate": [
-          4.416,
-          -0.846,
-          1.313,
-          0.407,
-          0.912,
-          0.834
+          4.41622769342449,
+          -0.846330783187188,
+          1.3132786355134263,
+          0.4071881920020948,
+          0.912192099147946,
+          0.8341491431538728
         ],
         "primaryBalance": [
           1.036,
@@ -1692,7 +1692,7 @@
       "defaults": {
         "realGdpGrowth": 0.661,
         "primaryBalance": -3.296,
-        "realInterestRate": 0.254,
+        "realInterestRate": 0.2539369998024954,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -1732,12 +1732,12 @@
           1.261
         ],
         "realInterestRate": [
-          0.254,
-          0.313,
-          0.781,
-          0.853,
-          1.266,
-          1.019
+          0.2539369998024954,
+          0.31308150257787215,
+          0.7812003766309417,
+          0.8525254125990367,
+          1.2658350779729544,
+          1.0186332443447688
         ],
         "primaryBalance": [
           -3.296,
@@ -1791,7 +1791,7 @@
       "defaults": {
         "realGdpGrowth": 2.192,
         "primaryBalance": 1.106,
-        "realInterestRate": -3.2,
+        "realInterestRate": -3.2003125331448,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -1831,12 +1831,12 @@
           2.0
         ],
         "realInterestRate": [
-          -3.2,
-          2.47,
-          2.785,
-          2.749,
-          2.681,
-          2.666
+          -3.2003125331448,
+          2.4702647635926445,
+          2.7853908940186134,
+          2.748989931379464,
+          2.681499740529314,
+          2.6656803274646146
         ],
         "primaryBalance": [
           1.106,
@@ -1890,7 +1890,7 @@
       "defaults": {
         "realGdpGrowth": 6.972,
         "primaryBalance": -1.129,
-        "realInterestRate": 4.785,
+        "realInterestRate": 4.784819318340561,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -1930,12 +1930,12 @@
           6.026
         ],
         "realInterestRate": [
-          4.785,
-          1.375,
-          -0.756,
-          1.318,
-          1.526,
-          1.58
+          4.784819318340561,
+          1.3752184169142145,
+          -0.7564265372168144,
+          1.3175979689703965,
+          1.5260576157028583,
+          1.5798956246086515
         ],
         "primaryBalance": [
           -1.129,
@@ -1989,7 +1989,7 @@
       "defaults": {
         "realGdpGrowth": 7.478,
         "primaryBalance": -1.025,
-        "realInterestRate": 23.707,
+        "realInterestRate": 23.70675062734047,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -2029,12 +2029,12 @@
           5.557
         ],
         "realInterestRate": [
-          23.707,
-          7.081,
-          4.892,
-          18.705,
-          2.236,
-          0.076
+          23.70675062734047,
+          7.081035774263822,
+          4.891559869496942,
+          18.70544840342998,
+          2.2363451503305765,
+          0.07611546860921692
         ],
         "primaryBalance": [
           -1.025,
@@ -2088,7 +2088,7 @@
       "defaults": {
         "realGdpGrowth": -3.285,
         "primaryBalance": -5.977,
-        "realInterestRate": 10.353,
+        "realInterestRate": 10.353285616543385,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -2108,7 +2108,7 @@
           null
         ],
         "realInterestRate": [
-          10.353,
+          10.353285616543385,
           null,
           null,
           null,
@@ -2167,7 +2167,7 @@
       "defaults": {
         "realGdpGrowth": 2.2,
         "primaryBalance": -2.923,
-        "realInterestRate": -4.977,
+        "realInterestRate": -4.977081384471472,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -2207,12 +2207,12 @@
           3.0
         ],
         "realInterestRate": [
-          -4.977,
-          -1.0,
-          0.926,
-          1.291,
-          1.817,
-          2.694
+          -4.977081384471472,
+          -1.0001788443404047,
+          0.925940727988217,
+          1.2909226617672465,
+          1.8173364599336939,
+          2.6937873205437723
         ],
         "primaryBalance": [
           -2.923,
@@ -2266,7 +2266,7 @@
       "defaults": {
         "realGdpGrowth": 4.749,
         "primaryBalance": -8.138,
-        "realInterestRate": 5.391,
+        "realInterestRate": 5.3914822204969015,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -2306,12 +2306,12 @@
           3.96
         ],
         "realInterestRate": [
-          5.391,
-          3.153,
-          2.482,
-          3.636,
-          4.004,
-          4.841
+          5.3914822204969015,
+          3.1532725087737967,
+          2.4821123586849847,
+          3.6359454810968694,
+          4.003958198314983,
+          4.8412183968119304
         ],
         "primaryBalance": [
           -8.138,
@@ -2365,7 +2365,7 @@
       "defaults": {
         "realGdpGrowth": 1.911,
         "primaryBalance": -0.452,
-        "realInterestRate": 4.924,
+        "realInterestRate": 4.923701829013516,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -2405,12 +2405,12 @@
           2.503
         ],
         "realInterestRate": [
-          4.924,
-          5.143,
-          4.781,
-          4.791,
-          4.346,
-          4.048
+          4.923701829013516,
+          5.143188657551256,
+          4.780885826574788,
+          4.79079865673393,
+          4.34553822665209,
+          4.0477587318136665
         ],
         "primaryBalance": [
           -0.452,
@@ -2524,7 +2524,7 @@
       "defaults": {
         "realGdpGrowth": 2.773,
         "primaryBalance": -2.613,
-        "realInterestRate": -2.88,
+        "realInterestRate": -2.8797046880767785,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -2564,12 +2564,12 @@
           2.637
         ],
         "realInterestRate": [
-          -2.88,
-          -1.835,
-          -1.582,
-          0.427,
-          0.071,
-          0.065
+          -2.8797046880767785,
+          -1.8354525927763987,
+          -1.5820379312664001,
+          0.4271205623218588,
+          0.0712556149732535,
+          0.06465159806716692
         ],
         "primaryBalance": [
           -2.613,
@@ -2623,7 +2623,7 @@
       "defaults": {
         "realGdpGrowth": 4.858,
         "primaryBalance": -1.4,
-        "realInterestRate": -4.373,
+        "realInterestRate": -4.372777096507563,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -2663,12 +2663,12 @@
           4.854
         ],
         "realInterestRate": [
-          -4.373,
-          -0.658,
-          2.41,
-          1.94,
-          2.009,
-          2.19
+          -4.372777096507563,
+          -0.6580874976968909,
+          2.409636089715028,
+          1.9403332764140746,
+          2.00934084325719,
+          2.190324650161446
         ],
         "primaryBalance": [
           -1.4,
@@ -2722,7 +2722,7 @@
       "defaults": {
         "realGdpGrowth": 3.819,
         "primaryBalance": -1.411,
-        "realInterestRate": -10.3,
+        "realInterestRate": -10.299637862380418,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -2762,12 +2762,12 @@
           4.175
         ],
         "realInterestRate": [
-          -10.3,
-          -0.788,
-          -7.283,
-          -6.852,
-          -6.06,
-          -5.526
+          -10.299637862380418,
+          -0.7875541139582554,
+          -7.282622597255561,
+          -6.851687670222417,
+          -6.059793362554789,
+          -5.525827890367485
         ],
         "primaryBalance": [
           -1.411,
@@ -2821,7 +2821,7 @@
       "defaults": {
         "realGdpGrowth": 4.787,
         "primaryBalance": 1.204,
-        "realInterestRate": 0.772,
+        "realInterestRate": 0.7716953809594473,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -2861,12 +2861,12 @@
           5.064
         ],
         "realInterestRate": [
-          0.772,
-          0.848,
-          0.784,
-          0.879,
-          0.334,
-          0.411
+          0.7716953809594473,
+          0.84848523263934,
+          0.7837626657262176,
+          0.8790291314176635,
+          0.33446239423762236,
+          0.4105326833883094
         ],
         "primaryBalance": [
           1.204,
@@ -2920,7 +2920,7 @@
       "defaults": {
         "realGdpGrowth": 4.022,
         "primaryBalance": -3.318,
-        "realInterestRate": -6.533,
+        "realInterestRate": -6.5331214995653974,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -2960,12 +2960,12 @@
           5.461
         ],
         "realInterestRate": [
-          -6.533,
-          -7.473,
-          -6.969,
-          -7.476,
-          -5.804,
-          -3.837
+          -6.5331214995653974,
+          -7.473388240938961,
+          -6.969022326847407,
+          -7.475686849053842,
+          -5.803981495161414,
+          -3.836637548652422
         ],
         "primaryBalance": [
           -3.318,
@@ -3019,7 +3019,7 @@
       "defaults": {
         "realGdpGrowth": 3.344,
         "primaryBalance": -0.199,
-        "realInterestRate": 0.128,
+        "realInterestRate": 0.12786322753288726,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -3059,12 +3059,12 @@
           4.578
         ],
         "realInterestRate": [
-          0.128,
-          1.812,
-          -0.045,
-          -0.092,
-          -1.41,
-          -0.913
+          0.12786322753288726,
+          1.8115578850949055,
+          -0.044938328843768804,
+          -0.09151136640086488,
+          -1.4104519556861983,
+          -0.9132382664988392
         ],
         "primaryBalance": [
           -0.199,
@@ -3118,7 +3118,7 @@
       "defaults": {
         "realGdpGrowth": 1.5,
         "primaryBalance": -2.431,
-        "realInterestRate": -3.154,
+        "realInterestRate": -3.1535513541134375,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -3158,12 +3158,12 @@
           1.754
         ],
         "realInterestRate": [
-          -3.154,
-          -1.132,
-          -1.07,
-          -0.794,
-          -0.718,
-          -0.654
+          -3.1535513541134375,
+          -1.132363143778281,
+          -1.0699417106729725,
+          -0.7943062689660274,
+          -0.7183169142803592,
+          -0.654224119733382
         ],
         "primaryBalance": [
           -2.431,
@@ -3217,7 +3217,7 @@
       "defaults": {
         "realGdpGrowth": 2.613,
         "primaryBalance": -3.504,
-        "realInterestRate": 0.356,
+        "realInterestRate": 0.35550736031577657,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -3257,12 +3257,12 @@
           3.497
         ],
         "realInterestRate": [
-          0.356,
-          1.271,
-          2.53,
-          3.504,
-          4.494,
-          5.27
+          0.35550736031577657,
+          1.2706036709296153,
+          2.5304845666025644,
+          3.504245883281887,
+          4.4936605263158125,
+          5.2703507794232385
         ],
         "primaryBalance": [
           -3.504,
@@ -3316,7 +3316,7 @@
       "defaults": {
         "realGdpGrowth": 5.23,
         "primaryBalance": -0.528,
-        "realInterestRate": 1.794,
+        "realInterestRate": 1.794073720899636,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -3356,12 +3356,12 @@
           5.28
         ],
         "realInterestRate": [
-          1.794,
-          3.827,
-          2.446,
-          1.289,
-          0.78,
-          0.813
+          1.794073720899636,
+          3.8267390389688405,
+          2.4460679222600756,
+          1.2890089725238196,
+          0.7797823604291931,
+          0.8127801707851434
         ],
         "primaryBalance": [
           -0.528,
@@ -3415,7 +3415,7 @@
       "defaults": {
         "realGdpGrowth": 2.396,
         "primaryBalance": -1.681,
-        "realInterestRate": -0.031,
+        "realInterestRate": -0.03067783788959222,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -3455,12 +3455,12 @@
           2.265
         ],
         "realInterestRate": [
-          -0.031,
-          4.913,
-          3.264,
-          3.478,
-          3.362,
-          2.971
+          -0.03067783788959222,
+          4.912569127516764,
+          3.263932016112725,
+          3.4783392712016914,
+          3.3615233457217286,
+          2.971332279271044
         ],
         "primaryBalance": [
           -1.681,
@@ -3514,7 +3514,7 @@
       "defaults": {
         "realGdpGrowth": 4.413,
         "primaryBalance": -7.038,
-        "realInterestRate": 5.064,
+        "realInterestRate": 5.064279217638412,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -3554,12 +3554,12 @@
           3.291
         ],
         "realInterestRate": [
-          5.064,
-          2.544,
-          1.597,
-          1.005,
-          0.758,
-          0.446
+          5.064279217638412,
+          2.5439641236727706,
+          1.5968348521893994,
+          1.0054886416199782,
+          0.7580311762555247,
+          0.4456558256388021
         ],
         "primaryBalance": [
           -7.038,
@@ -3613,7 +3613,7 @@
       "defaults": {
         "realGdpGrowth": 2.342,
         "primaryBalance": -2.363,
-        "realInterestRate": 0.027,
+        "realInterestRate": 0.027390058127885197,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -3653,12 +3653,12 @@
           2.76
         ],
         "realInterestRate": [
-          0.027,
-          1.811,
-          3.027,
-          3.254,
-          3.046,
-          2.997
+          0.027390058127885197,
+          1.8109648307242487,
+          3.0267240788765415,
+          3.254028641262474,
+          3.0455861042183674,
+          2.9970789935634956
         ],
         "primaryBalance": [
           -2.363,
@@ -3712,7 +3712,7 @@
       "defaults": {
         "realGdpGrowth": 4.083,
         "primaryBalance": -0.782,
-        "realInterestRate": 11.595,
+        "realInterestRate": 11.59520023752969,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -3752,12 +3752,12 @@
           3.641
         ],
         "realInterestRate": [
-          11.595,
-          4.66,
-          -5.68,
-          -5.272,
-          -3.773,
-          -5.594
+          11.59520023752969,
+          4.66043163778993,
+          -5.679746412191166,
+          -5.272232311908331,
+          -3.7732299696838334,
+          -5.593508717157181
         ],
         "primaryBalance": [
           -0.782,
@@ -3811,7 +3811,7 @@
       "defaults": {
         "realGdpGrowth": 5.901,
         "primaryBalance": -3.124,
-        "realInterestRate": 12.625,
+        "realInterestRate": 12.625288973572202,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -3851,12 +3851,12 @@
           5.401
         ],
         "realInterestRate": [
-          12.625,
-          11.405,
-          8.469,
-          8.693,
-          8.51,
-          6.479
+          12.625288973572202,
+          11.405304513874782,
+          8.469058905980443,
+          8.693215092037022,
+          8.509882339757958,
+          6.47937812662247
         ],
         "primaryBalance": [
           -3.124,
@@ -3910,7 +3910,7 @@
       "defaults": {
         "realGdpGrowth": 2.837,
         "primaryBalance": 4.387,
-        "realInterestRate": 1.59,
+        "realInterestRate": 1.5902978314745964,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -3950,12 +3950,12 @@
           3.578
         ],
         "realInterestRate": [
-          1.59,
-          4.314,
-          4.0,
-          4.093,
-          4.885,
-          5.206
+          1.5902978314745964,
+          4.313882492139487,
+          3.9998455193625215,
+          4.092642719919115,
+          4.885056959924783,
+          5.205954225032539
         ],
         "primaryBalance": [
           4.387,
@@ -4009,7 +4009,7 @@
       "defaults": {
         "realGdpGrowth": 3.56,
         "primaryBalance": 0.865,
-        "realInterestRate": 6.224,
+        "realInterestRate": 6.223911805601534,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -4049,12 +4049,12 @@
           3.46
         ],
         "realInterestRate": [
-          6.224,
-          5.708,
-          5.348,
-          4.775,
-          4.322,
-          3.854
+          6.223911805601534,
+          5.707801639907695,
+          5.347579642921096,
+          4.774784946236554,
+          4.3220674807303405,
+          3.853764898340728
         ],
         "primaryBalance": [
           0.865,
@@ -4108,7 +4108,7 @@
       "defaults": {
         "realGdpGrowth": 2.638,
         "primaryBalance": -1.779,
-        "realInterestRate": 0.492,
+        "realInterestRate": 0.4924370548018864,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -4148,12 +4148,12 @@
           2.5
         ],
         "realInterestRate": [
-          0.492,
-          0.178,
-          0.573,
-          0.503,
-          0.411,
-          0.415
+          0.4924370548018864,
+          0.17766801805789711,
+          0.5727237600112511,
+          0.5025531471446243,
+          0.41100783199929936,
+          0.4150400657489062
         ],
         "primaryBalance": [
           -1.779,
@@ -4207,7 +4207,7 @@
       "defaults": {
         "realGdpGrowth": 2.953,
         "primaryBalance": 3.723,
-        "realInterestRate": 1.657,
+        "realInterestRate": 1.657267770926385,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -4247,12 +4247,12 @@
           3.0
         ],
         "realInterestRate": [
-          1.657,
-          1.564,
-          1.561,
-          1.824,
-          1.056,
-          1.584
+          1.657267770926385,
+          1.5641543178334105,
+          1.5607442649712144,
+          1.8237486213885212,
+          1.0557301861942259,
+          1.5840614771595485
         ],
         "primaryBalance": [
           3.723,
@@ -4306,7 +4306,7 @@
       "defaults": {
         "realGdpGrowth": 2.234,
         "primaryBalance": -1.599,
-        "realInterestRate": 2.665,
+        "realInterestRate": 2.664758017884772,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -4346,12 +4346,12 @@
           1.808
         ],
         "realInterestRate": [
-          2.665,
-          0.867,
-          0.355,
-          0.381,
-          0.364,
-          0.443
+          2.664758017884772,
+          0.8669937077101952,
+          0.35511612265914927,
+          0.3813543332923164,
+          0.36436607889185346,
+          0.4434234213415156
         ],
         "primaryBalance": [
           -1.599,
@@ -4381,7 +4381,7 @@
     },
     {
       "iso": "civ",
-      "name": "C\u00f4te d'Ivoire",
+      "name": "Côte d'Ivoire",
       "baselineYear": 2026,
       "startingDebtPct": 56.322,
       "historical": [
@@ -4405,7 +4405,7 @@
       "defaults": {
         "realGdpGrowth": 6.2,
         "primaryBalance": -0.29,
-        "realInterestRate": 3.285,
+        "realInterestRate": 3.284883349312895,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -4445,12 +4445,12 @@
           6.5
         ],
         "realInterestRate": [
-          3.285,
-          3.175,
-          2.302,
-          3.35,
-          2.529,
-          2.318
+          3.284883349312895,
+          3.1746649475175026,
+          2.3017881297830334,
+          3.3499942636429525,
+          2.5290019936671904,
+          2.318118823812987
         ],
         "primaryBalance": [
           -0.29,
@@ -4504,7 +4504,7 @@
       "defaults": {
         "realGdpGrowth": 2.0,
         "primaryBalance": -0.438,
-        "realInterestRate": -0.197,
+        "realInterestRate": -0.19685468347073742,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -4544,12 +4544,12 @@
           1.45
         ],
         "realInterestRate": [
-          -0.197,
-          -0.379,
-          -0.471,
-          -0.413,
-          -0.566,
-          -0.873
+          -0.19685468347073742,
+          -0.3787749287749276,
+          -0.4712948658067706,
+          -0.4126230264324793,
+          -0.5660827571830507,
+          -0.8727283567851241
         ],
         "primaryBalance": [
           -0.438,
@@ -4603,7 +4603,7 @@
       "defaults": {
         "realGdpGrowth": 6.0,
         "primaryBalance": -0.217,
-        "realInterestRate": -3.052,
+        "realInterestRate": -3.052159840657276,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -4643,12 +4643,12 @@
           5.5
         ],
         "realInterestRate": [
-          -3.052,
-          -4.487,
-          -4.331,
-          -6.488,
-          -6.835,
-          -6.893
+          -3.052159840657276,
+          -4.487214997466637,
+          -4.330565219017702,
+          -6.488039963518788,
+          -6.834725762295868,
+          -6.893020872660605
         ],
         "primaryBalance": [
           -0.217,
@@ -4702,7 +4702,7 @@
       "defaults": {
         "realGdpGrowth": 3.137,
         "primaryBalance": 0.986,
-        "realInterestRate": -0.201,
+        "realInterestRate": -0.20121916085962255,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -4742,12 +4742,12 @@
           2.0
         ],
         "realInterestRate": [
-          -0.201,
-          0.217,
-          0.464,
-          0.588,
-          0.577,
-          0.504
+          -0.20121916085962255,
+          0.21723217155993346,
+          0.46392786857556434,
+          0.5882978665207927,
+          0.577195751482118,
+          0.5044904886500001
         ],
         "primaryBalance": [
           0.986,
@@ -4801,7 +4801,7 @@
       "defaults": {
         "realGdpGrowth": 3.72,
         "primaryBalance": 0.176,
-        "realInterestRate": 2.743,
+        "realInterestRate": 2.7426371093485002,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -4841,12 +4841,12 @@
           5.004
         ],
         "realInterestRate": [
-          2.743,
-          2.353,
-          3.766,
-          4.197,
-          4.286,
-          3.196
+          2.7426371093485002,
+          2.352845397446468,
+          3.766376231157542,
+          4.197040397291185,
+          4.285607256571633,
+          3.195763722102396
         ],
         "primaryBalance": [
           0.176,
@@ -4932,7 +4932,7 @@
       "defaults": {
         "realGdpGrowth": 4.24,
         "primaryBalance": 2.571,
-        "realInterestRate": 7.533,
+        "realInterestRate": 7.532876210657236,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -4972,12 +4972,12 @@
           4.789
         ],
         "realInterestRate": [
-          7.533,
-          6.524,
-          6.252,
-          4.634,
-          4.729,
-          4.577
+          7.532876210657236,
+          6.524240537900106,
+          6.252333164485413,
+          4.633969345060196,
+          4.729162669126685,
+          4.576640227617412
         ],
         "primaryBalance": [
           2.571,
@@ -5031,7 +5031,7 @@
       "defaults": {
         "realGdpGrowth": 3.3,
         "primaryBalance": 2.866,
-        "realInterestRate": 3.507,
+        "realInterestRate": 3.507244233503015,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -5071,12 +5071,12 @@
           3.0
         ],
         "realInterestRate": [
-          3.507,
-          4.677,
-          5.262,
-          5.284,
-          5.544,
-          5.057
+          3.507244233503015,
+          4.6765203402060695,
+          5.261629604398821,
+          5.283643067111754,
+          5.543745453153126,
+          5.057147708866716
         ],
         "primaryBalance": [
           2.866,
@@ -5130,7 +5130,7 @@
       "defaults": {
         "realGdpGrowth": -2.686,
         "primaryBalance": -0.336,
-        "realInterestRate": -6.991,
+        "realInterestRate": -6.990614156938069,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -5170,12 +5170,12 @@
           2.538
         ],
         "realInterestRate": [
-          -6.991,
-          1.074,
-          1.487,
-          -0.119,
-          -0.768,
-          2.276
+          -6.990614156938069,
+          1.074230698482448,
+          1.4874573846844985,
+          -0.11938926940638916,
+          -0.7681685457588183,
+          2.2757780070886913
         ],
         "primaryBalance": [
           -0.336,
@@ -5229,7 +5229,7 @@
       "defaults": {
         "realGdpGrowth": 1.429,
         "primaryBalance": -4.197,
-        "realInterestRate": -0.911,
+        "realInterestRate": -0.9108950719364906,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -5269,12 +5269,12 @@
           1.667
         ],
         "realInterestRate": [
-          -0.911,
-          -0.345,
-          -0.227,
-          0.291,
-          0.076,
-          0.007
+          -0.9108950719364906,
+          -0.345446329104826,
+          -0.22663093415007385,
+          0.29066420416385963,
+          0.07594654131022338,
+          0.007471421605109718
         ],
         "primaryBalance": [
           -4.197,
@@ -5328,7 +5328,7 @@
       "defaults": {
         "realGdpGrowth": 4.037,
         "primaryBalance": -3.01,
-        "realInterestRate": 9.015,
+        "realInterestRate": 9.014891284475258,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -5368,12 +5368,12 @@
           2.731
         ],
         "realInterestRate": [
-          9.015,
-          6.716,
-          5.199,
-          6.765,
-          4.71,
-          4.692
+          9.014891284475258,
+          6.71647081408604,
+          5.198931569464205,
+          6.764895933634563,
+          4.7097125592587386,
+          4.692385266435228
         ],
         "primaryBalance": [
           -3.01,
@@ -5427,7 +5427,7 @@
       "defaults": {
         "realGdpGrowth": 9.204,
         "primaryBalance": -0.571,
-        "realInterestRate": 1.065,
+        "realInterestRate": 1.064587172999687,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -5467,12 +5467,12 @@
           7.675
         ],
         "realInterestRate": [
-          1.065,
-          -3.497,
-          -1.129,
-          -0.643,
-          -0.372,
-          -0.929
+          1.064587172999687,
+          -3.4971033109962857,
+          -1.1292490227064689,
+          -0.6429028183280838,
+          -0.3722177416765726,
+          -0.9293696250429972
         ],
         "primaryBalance": [
           -0.571,
@@ -5526,7 +5526,7 @@
       "defaults": {
         "realGdpGrowth": 2.43,
         "primaryBalance": -2.16,
-        "realInterestRate": 4.605,
+        "realInterestRate": 4.604986085520046,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -5566,12 +5566,12 @@
           3.384
         ],
         "realInterestRate": [
-          4.605,
-          2.788,
-          2.737,
-          2.907,
-          3.1,
-          2.391
+          4.604986085520046,
+          2.788408380389207,
+          2.7372171321892624,
+          2.907059896899744,
+          3.100201737783914,
+          2.391315323954335
         ],
         "primaryBalance": [
           -2.16,
@@ -5625,7 +5625,7 @@
       "defaults": {
         "realGdpGrowth": 1.047,
         "primaryBalance": -4.01,
-        "realInterestRate": 0.822,
+        "realInterestRate": 0.821812388012888,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -5665,12 +5665,12 @@
           1.173
         ],
         "realInterestRate": [
-          0.822,
-          -0.721,
-          0.584,
-          0.651,
-          0.369,
-          0.435
+          0.821812388012888,
+          -0.7212950261527018,
+          0.5835374178548403,
+          0.6505112562260384,
+          0.36914102826082207,
+          0.43535131569671925
         ],
         "primaryBalance": [
           -4.01,
@@ -5724,7 +5724,7 @@
       "defaults": {
         "realGdpGrowth": 0.858,
         "primaryBalance": -2.711,
-        "realInterestRate": 0.598,
+        "realInterestRate": 0.5980118801296674,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -5764,12 +5764,12 @@
           1.058
         ],
         "realInterestRate": [
-          0.598,
-          0.675,
-          0.428,
-          0.518,
-          0.71,
-          1.011
+          0.5980118801296674,
+          0.6749363872842418,
+          0.4281062535276714,
+          0.517690421342043,
+          0.7102149461851726,
+          1.0112988281894886
         ],
         "primaryBalance": [
           -2.711,
@@ -5823,7 +5823,7 @@
       "defaults": {
         "realGdpGrowth": 2.665,
         "primaryBalance": -6.382,
-        "realInterestRate": 3.664,
+        "realInterestRate": 3.6641727493917253,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -5863,12 +5863,12 @@
           2.87
         ],
         "realInterestRate": [
-          3.664,
-          4.074,
-          3.042,
-          3.005,
-          3.101,
-          3.217
+          3.6641727493917253,
+          4.074073214659202,
+          3.0421022095932893,
+          3.00509732095644,
+          3.1011128031846136,
+          3.2173665701463516
         ],
         "primaryBalance": [
           -6.382,
@@ -5922,7 +5922,7 @@
       "defaults": {
         "realGdpGrowth": 5.112,
         "primaryBalance": 2.365,
-        "realInterestRate": 0.459,
+        "realInterestRate": 0.4594153642133225,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -5962,12 +5962,12 @@
           5.019
         ],
         "realInterestRate": [
-          0.459,
-          -1.858,
-          -1.207,
-          -0.856,
-          0.062,
-          -0.891
+          0.4594153642133225,
+          -1.857800565460055,
+          -1.2071532339278157,
+          -0.8562669705730941,
+          0.06150838204370679,
+          -0.8912924477326611
         ],
         "primaryBalance": [
           2.365,
@@ -6021,7 +6021,7 @@
       "defaults": {
         "realGdpGrowth": 5.306,
         "primaryBalance": -0.674,
-        "realInterestRate": 5.782,
+        "realInterestRate": 5.7821085669282235,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -6061,12 +6061,12 @@
           4.994
         ],
         "realInterestRate": [
-          5.782,
-          1.385,
-          1.438,
-          0.926,
-          1.904,
-          2.669
+          5.7821085669282235,
+          1.3849693267258933,
+          1.4379871976828662,
+          0.9256039964737006,
+          1.9042543609451457,
+          2.668646609707337
         ],
         "primaryBalance": [
           -0.674,
@@ -6120,7 +6120,7 @@
       "defaults": {
         "realGdpGrowth": 0.791,
         "primaryBalance": -2.835,
-        "realInterestRate": -1.06,
+        "realInterestRate": -1.0604920705545862,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -6160,12 +6160,12 @@
           0.623
         ],
         "realInterestRate": [
-          -1.06,
-          -0.75,
-          -0.299,
-          -0.223,
-          -0.087,
-          -0.026
+          -1.0604920705545862,
+          -0.7495453419802178,
+          -0.29926760563382393,
+          -0.22346895150090473,
+          -0.08674544236497717,
+          -0.02554040088345033
         ],
         "primaryBalance": [
           -2.835,
@@ -6219,7 +6219,7 @@
       "defaults": {
         "realGdpGrowth": 4.75,
         "primaryBalance": 1.48,
-        "realInterestRate": 16.93,
+        "realInterestRate": 16.92988323261293,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -6259,12 +6259,12 @@
           5.0
         ],
         "realInterestRate": [
-          16.93,
-          3.251,
-          2.831,
-          3.097,
-          3.288,
-          3.394
+          16.92988323261293,
+          3.2514797306219423,
+          2.831209182062211,
+          3.0971777713121984,
+          3.2877191448432708,
+          3.3939772727272777
         ],
         "primaryBalance": [
           1.48,
@@ -6318,7 +6318,7 @@
       "defaults": {
         "realGdpGrowth": 1.802,
         "primaryBalance": 3.776,
-        "realInterestRate": -1.675,
+        "realInterestRate": -1.674605595903289,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -6358,12 +6358,12 @@
           1.599
         ],
         "realInterestRate": [
-          -1.675,
-          -0.95,
-          -0.004,
-          0.061,
-          -0.156,
-          -0.058
+          -1.674605595903289,
+          -0.9496744980902139,
+          -0.003646471080276381,
+          0.06070653927880976,
+          -0.156256635403762,
+          -0.058222524285300725
         ],
         "primaryBalance": [
           3.776,
@@ -6417,7 +6417,7 @@
       "defaults": {
         "realGdpGrowth": 3.112,
         "primaryBalance": -3.342,
-        "realInterestRate": -5.488,
+        "realInterestRate": -5.4877455352779325,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -6457,12 +6457,12 @@
           2.735
         ],
         "realInterestRate": [
-          -5.488,
-          6.058,
-          5.613,
-          5.128,
-          4.621,
-          0.638
+          -5.4877455352779325,
+          6.0583398370683605,
+          5.613259977835039,
+          5.127815935444091,
+          4.62089545298463,
+          0.6382469787869383
         ],
         "primaryBalance": [
           -3.342,
@@ -6516,7 +6516,7 @@
       "defaults": {
         "realGdpGrowth": 3.94,
         "primaryBalance": -0.459,
-        "realInterestRate": 3.971,
+        "realInterestRate": 3.9705942087641333,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -6556,12 +6556,12 @@
           3.92
         ],
         "realInterestRate": [
-          3.971,
-          2.355,
-          2.916,
-          2.722,
-          2.622,
-          2.623
+          3.9705942087641333,
+          2.355194964913543,
+          2.9162462130662536,
+          2.7217621761476796,
+          2.622086524529066,
+          2.6228606507059604
         ],
         "primaryBalance": [
           -0.459,
@@ -6615,7 +6615,7 @@
       "defaults": {
         "realGdpGrowth": 8.677,
         "primaryBalance": -3.371,
-        "realInterestRate": -6.56,
+        "realInterestRate": -6.560439415693875,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -6655,12 +6655,12 @@
           7.245
         ],
         "realInterestRate": [
-          -6.56,
-          -4.493,
-          -2.704,
-          -5.128,
-          2.689,
-          -0.897
+          -6.560439415693875,
+          -4.492907854106054,
+          -2.7043536317302275,
+          -5.128330263609248,
+          2.6894406112876412,
+          -0.8973785325134598
         ],
         "primaryBalance": [
           -3.371,
@@ -6714,7 +6714,7 @@
       "defaults": {
         "realGdpGrowth": 4.9,
         "primaryBalance": -0.31,
-        "realInterestRate": 2.073,
+        "realInterestRate": 2.072694442231593,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -6754,12 +6754,12 @@
           4.21
         ],
         "realInterestRate": [
-          2.073,
-          2.121,
-          2.111,
-          1.808,
-          1.281,
-          2.003
+          2.072694442231593,
+          2.1206445827332443,
+          2.11054713066241,
+          1.8083582559420996,
+          1.2814906733694897,
+          2.003458669278868
         ],
         "primaryBalance": [
           -0.31,
@@ -6813,7 +6813,7 @@
       "defaults": {
         "realGdpGrowth": 16.168,
         "primaryBalance": -5.917,
-        "realInterestRate": -5.375,
+        "realInterestRate": -5.3754841692350785,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -6853,12 +6853,12 @@
           1.057
         ],
         "realInterestRate": [
-          -5.375,
-          0.911,
-          7.435,
-          2.899,
-          8.764,
-          -2.732
+          -5.3754841692350785,
+          0.9108702269143842,
+          7.435337208470472,
+          2.8990987230731013,
+          8.764362457170826,
+          -2.731995732430148
         ],
         "primaryBalance": [
           -5.917,
@@ -6912,7 +6912,7 @@
       "defaults": {
         "realGdpGrowth": -1.7,
         "primaryBalance": -0.378,
-        "realInterestRate": -17.818,
+        "realInterestRate": -17.81842041114813,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -6952,12 +6952,12 @@
           1.5
         ],
         "realInterestRate": [
-          -17.818,
-          -12.576,
-          -6.747,
-          -3.845,
-          -1.963,
-          -1.279
+          -17.81842041114813,
+          -12.575712008999718,
+          -6.746980915632483,
+          -3.8451984371787207,
+          -1.9629179626749815,
+          -1.2786721236925813
         ],
         "primaryBalance": [
           -0.378,
@@ -7011,7 +7011,7 @@
       "defaults": {
         "realGdpGrowth": 3.3,
         "primaryBalance": -0.869,
-        "realInterestRate": 7.592,
+        "realInterestRate": 7.591528549588666,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -7051,12 +7051,12 @@
           3.8
         ],
         "realInterestRate": [
-          7.592,
-          -6.417,
-          2.582,
-          1.256,
-          -5.4,
-          0.818
+          7.591528549588666,
+          -6.416611098424307,
+          2.5818662015697047,
+          1.2559586268925171,
+          -5.400255577989621,
+          0.8181813066231669
         ],
         "primaryBalance": [
           -0.869,
@@ -7154,11 +7154,11 @@
         ],
         "realInterestRate": [
           null,
-          -12.801,
-          4.335,
-          2.454,
-          2.218,
-          1.589
+          -12.80071213412901,
+          4.335455091734297,
+          2.4538058786454986,
+          2.217826489489161,
+          1.588731144631783
         ],
         "primaryBalance": [
           -5.84,
@@ -7212,7 +7212,7 @@
       "defaults": {
         "realGdpGrowth": 1.662,
         "primaryBalance": -1.78,
-        "realInterestRate": 2.905,
+        "realInterestRate": 2.905013464250561,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -7252,12 +7252,12 @@
           2.511
         ],
         "realInterestRate": [
-          2.905,
-          2.612,
-          3.17,
-          3.479,
-          3.726,
-          3.754
+          2.905013464250561,
+          2.6122770064602285,
+          3.1700836479162886,
+          3.4794167532435916,
+          3.7256682002706265,
+          3.753893155124466
         ],
         "primaryBalance": [
           -1.78,
@@ -7311,7 +7311,7 @@
       "defaults": {
         "realGdpGrowth": 1.902,
         "primaryBalance": 1.281,
-        "realInterestRate": -0.365,
+        "realInterestRate": -0.36466837771361726,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -7351,12 +7351,12 @@
           2.375
         ],
         "realInterestRate": [
-          -0.365,
-          1.697,
-          2.684,
-          2.397,
-          2.184,
-          1.981
+          -0.36466837771361726,
+          1.6969943259234288,
+          2.6839351307442305,
+          2.3965853585238506,
+          2.1844394028225578,
+          1.980678016463444
         ],
         "primaryBalance": [
           1.281,
@@ -7410,7 +7410,7 @@
       "defaults": {
         "realGdpGrowth": 6.478,
         "primaryBalance": -1.923,
-        "realInterestRate": 3.14,
+        "realInterestRate": 3.139599666963999,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -7450,12 +7450,12 @@
           6.514
         ],
         "realInterestRate": [
-          3.14,
-          3.121,
-          3.091,
-          2.969,
-          2.908,
-          2.103
+          3.139599666963999,
+          3.1208182985053456,
+          3.091318779831842,
+          2.969463771842795,
+          2.907934151273439,
+          2.1027802932108264
         ],
         "primaryBalance": [
           -1.923,
@@ -7509,7 +7509,7 @@
       "defaults": {
         "realGdpGrowth": 4.95,
         "primaryBalance": -0.667,
-        "realInterestRate": 4.418,
+        "realInterestRate": 4.417843299773283,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -7549,12 +7549,12 @@
           5.232
         ],
         "realInterestRate": [
-          4.418,
-          4.201,
-          4.19,
-          4.073,
-          4.044,
-          3.928
+          4.417843299773283,
+          4.201171407907411,
+          4.18999308413901,
+          4.073097233465073,
+          4.044478430069742,
+          3.927697791259832
         ],
         "primaryBalance": [
           -0.667,
@@ -7608,7 +7608,7 @@
       "defaults": {
         "realGdpGrowth": -6.07,
         "primaryBalance": -3.045,
-        "realInterestRate": -13.796,
+        "realInterestRate": -13.796073239436623,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -7648,12 +7648,12 @@
           2.06
         ],
         "realInterestRate": [
-          -13.796,
-          -1.85,
-          -0.386,
-          0.876,
-          0.837,
-          0.849
+          -13.796073239436623,
+          -1.849611048478017,
+          -0.38551814109448745,
+          0.8756699031568393,
+          0.8368433845117318,
+          0.8485630498533681
         ],
         "primaryBalance": [
           -3.045,
@@ -7707,7 +7707,7 @@
       "defaults": {
         "realGdpGrowth": -6.771,
         "primaryBalance": -7.191,
-        "realInterestRate": -5.758,
+        "realInterestRate": -5.757810444910138,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -7747,12 +7747,12 @@
           3.457
         ],
         "realInterestRate": [
-          -5.758,
-          2.887,
-          1.514,
-          0.743,
-          0.449,
-          0.322
+          -5.757810444910138,
+          2.8873545171642423,
+          1.5142785137758352,
+          0.7425942557032661,
+          0.4489089741380736,
+          0.3220799229010529
         ],
         "primaryBalance": [
           -7.191,
@@ -7806,7 +7806,7 @@
       "defaults": {
         "realGdpGrowth": 2.516,
         "primaryBalance": 0.837,
-        "realInterestRate": 1.059,
+        "realInterestRate": 1.0590462192529682,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -7846,12 +7846,12 @@
           2.29
         ],
         "realInterestRate": [
-          1.059,
-          1.409,
-          2.232,
-          3.42,
-          4.379,
-          6.084
+          1.0590462192529682,
+          1.4092089802371532,
+          2.2317701012900537,
+          3.4204430553647525,
+          4.379199112082022,
+          6.084193594407594
         ],
         "primaryBalance": [
           0.837,
@@ -7905,7 +7905,7 @@
       "defaults": {
         "realGdpGrowth": 3.53,
         "primaryBalance": -3.106,
-        "realInterestRate": 0.828,
+        "realInterestRate": 0.8280741778692313,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -7945,12 +7945,12 @@
           3.385
         ],
         "realInterestRate": [
-          0.828,
-          1.554,
-          1.484,
-          1.412,
-          1.495,
-          1.503
+          0.8280741778692313,
+          1.5541033095132661,
+          1.4843607057348107,
+          1.4118063671308523,
+          1.4950330767514286,
+          1.5025481087796777
         ],
         "primaryBalance": [
           -3.106,
@@ -8004,7 +8004,7 @@
       "defaults": {
         "realGdpGrowth": 0.521,
         "primaryBalance": 0.787,
-        "realInterestRate": 2.048,
+        "realInterestRate": 2.048378348214297,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -8044,12 +8044,12 @@
           0.7
         ],
         "realInterestRate": [
-          2.048,
-          1.712,
-          1.146,
-          1.587,
-          1.458,
-          1.604
+          2.048378348214297,
+          1.7120946063128528,
+          1.1459119725666156,
+          1.5867211996134056,
+          1.4584920590937633,
+          1.6037841600117009
         ],
         "primaryBalance": [
           0.787,
@@ -8103,7 +8103,7 @@
       "defaults": {
         "realGdpGrowth": -1.152,
         "primaryBalance": 0.604,
-        "realInterestRate": -3.075,
+        "realInterestRate": -3.074539149954203,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -8143,12 +8143,12 @@
           1.5
         ],
         "realInterestRate": [
-          -3.075,
-          4.874,
-          4.086,
-          4.449,
-          4.123,
-          4.297
+          -3.074539149954203,
+          4.87372928731018,
+          4.086026147007726,
+          4.4494992241500775,
+          4.12286847007497,
+          4.29666050043811
         ],
         "primaryBalance": [
           0.604,
@@ -8202,7 +8202,7 @@
       "defaults": {
         "realGdpGrowth": 0.719,
         "primaryBalance": -1.738,
-        "realInterestRate": -1.189,
+        "realInterestRate": -1.1888209805108407,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -8242,12 +8242,12 @@
           0.608
         ],
         "realInterestRate": [
-          -1.189,
-          -2.294,
-          -1.553,
-          -1.476,
-          -1.429,
-          -1.149
+          -1.1888209805108407,
+          -2.2944864571252443,
+          -1.5531761399125377,
+          -1.476389743330364,
+          -1.4286210477894246,
+          -1.1485133611507825
         ],
         "primaryBalance": [
           -1.738,
@@ -8301,7 +8301,7 @@
       "defaults": {
         "realGdpGrowth": 2.748,
         "primaryBalance": 0.22,
-        "realInterestRate": 1.685,
+        "realInterestRate": 1.6851366977681748,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -8341,12 +8341,12 @@
           3.0
         ],
         "realInterestRate": [
-          1.685,
-          2.777,
-          3.136,
-          3.016,
-          2.85,
-          2.95
+          1.6851366977681748,
+          2.777221474868541,
+          3.1359475995460517,
+          3.0155097123927055,
+          2.8498791822749725,
+          2.950369203120329
         ],
         "primaryBalance": [
           0.22,
@@ -8400,7 +8400,7 @@
       "defaults": {
         "realGdpGrowth": 4.609,
         "primaryBalance": -0.965,
-        "realInterestRate": 2.075,
+        "realInterestRate": 2.074805341802044,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -8440,12 +8440,12 @@
           3.613
         ],
         "realInterestRate": [
-          2.075,
-          4.689,
-          4.342,
-          4.247,
-          4.465,
-          4.625
+          2.074805341802044,
+          4.688941478480602,
+          4.341697339414674,
+          4.247384230645546,
+          4.464943556037393,
+          4.624661898274285
         ],
         "primaryBalance": [
           -0.965,
@@ -8499,7 +8499,7 @@
       "defaults": {
         "realGdpGrowth": 4.474,
         "primaryBalance": -0.927,
-        "realInterestRate": 6.466,
+        "realInterestRate": 6.466018749819691,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -8539,12 +8539,12 @@
           5.015
         ],
         "realInterestRate": [
-          6.466,
-          5.552,
-          6.367,
-          5.258,
-          5.98,
-          6.335
+          6.466018749819691,
+          5.552423117220573,
+          6.367151232180346,
+          5.257689790575948,
+          5.980269857239984,
+          6.335151378371795
         ],
         "primaryBalance": [
           -0.927,
@@ -8658,7 +8658,7 @@
       "defaults": {
         "realGdpGrowth": 1.862,
         "primaryBalance": -1.435,
-        "realInterestRate": 3.33,
+        "realInterestRate": 3.3298982259391874,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -8698,12 +8698,12 @@
           1.887
         ],
         "realInterestRate": [
-          3.33,
-          3.784,
-          3.541,
-          3.167,
-          3.086,
-          2.843
+          3.3298982259391874,
+          3.784141070149327,
+          3.541150481576394,
+          3.166543515052056,
+          3.086469313058382,
+          2.8429335785584486
         ],
         "primaryBalance": [
           -1.435,
@@ -8757,7 +8757,7 @@
       "defaults": {
         "realGdpGrowth": 3.3,
         "primaryBalance": -1.065,
-        "realInterestRate": 4.352,
+        "realInterestRate": 4.351609951386903,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -8797,12 +8797,12 @@
           3.96
         ],
         "realInterestRate": [
-          4.352,
-          0.624,
-          2.671,
-          3.008,
-          3.04,
-          3.119
+          4.351609951386903,
+          0.6241456642460674,
+          2.67068868551561,
+          3.007941119504176,
+          3.040103373482861,
+          3.1193902439024424
         ],
         "primaryBalance": [
           -1.065,
@@ -8856,7 +8856,7 @@
       "defaults": {
         "realGdpGrowth": -0.561,
         "primaryBalance": -0.99,
-        "realInterestRate": 45.222,
+        "realInterestRate": 45.22224511618342,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -8896,12 +8896,12 @@
           2.389
         ],
         "realInterestRate": [
-          45.222,
-          25.692,
-          15.913,
-          5.832,
-          0.671,
-          -2.675
+          45.22224511618342,
+          25.691704251883763,
+          15.913314721181493,
+          5.831626964330239,
+          0.6712456029791092,
+          -2.6747901577699573
         ],
         "primaryBalance": [
           -0.99,
@@ -8955,7 +8955,7 @@
       "defaults": {
         "realGdpGrowth": 6.075,
         "primaryBalance": -2.317,
-        "realInterestRate": 3.254,
+        "realInterestRate": 3.25418528799446,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -8995,12 +8995,12 @@
           5.191
         ],
         "realInterestRate": [
-          3.254,
-          2.495,
-          3.885,
-          4.765,
-          5.752,
-          4.423
+          3.25418528799446,
+          2.4951121335330395,
+          3.8853702091517173,
+          4.765021979464823,
+          5.752092406746079,
+          4.4226077383717755
         ],
         "primaryBalance": [
           -2.317,
@@ -9054,7 +9054,7 @@
       "defaults": {
         "realGdpGrowth": 4.013,
         "primaryBalance": 3.336,
-        "realInterestRate": 0.577,
+        "realInterestRate": 0.5771235114617523,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -9094,12 +9094,12 @@
           2.97
         ],
         "realInterestRate": [
-          0.577,
-          0.713,
-          0.444,
-          1.282,
-          1.534,
-          2.934
+          0.5771235114617523,
+          0.7127629494619203,
+          0.44433296418264767,
+          1.2816002155172201,
+          1.5335966473791762,
+          2.934247181155314
         ],
         "primaryBalance": [
           3.336,
@@ -9153,7 +9153,7 @@
       "defaults": {
         "realGdpGrowth": 2.218,
         "primaryBalance": -2.119,
-        "realInterestRate": -1.314,
+        "realInterestRate": -1.313515634318807,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -9193,12 +9193,12 @@
           2.365
         ],
         "realInterestRate": [
-          -1.314,
-          -0.684,
-          -0.195,
-          0.329,
-          0.215,
-          -0.078
+          -1.313515634318807,
+          -0.6844884813995145,
+          -0.19537196893220088,
+          0.3287185365755452,
+          0.21494069964191898,
+          -0.07842509578545043
         ],
         "primaryBalance": [
           -2.119,
@@ -9284,7 +9284,7 @@
       "defaults": {
         "realGdpGrowth": 1.111,
         "primaryBalance": 6.087,
-        "realInterestRate": 13.361,
+        "realInterestRate": 13.360768928680432,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -9324,12 +9324,12 @@
           1.512
         ],
         "realInterestRate": [
-          13.361,
-          13.341,
-          13.993,
-          13.991,
-          15.697,
-          16.445
+          13.360768928680432,
+          13.34088723169835,
+          13.99258676001236,
+          13.990644266555785,
+          15.697426852954056,
+          16.444597131628225
         ],
         "primaryBalance": [
           6.087,
@@ -9383,7 +9383,7 @@
       "defaults": {
         "realGdpGrowth": 5.111,
         "primaryBalance": -0.39,
-        "realInterestRate": 2.284,
+        "realInterestRate": 2.2843955945852423,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -9423,12 +9423,12 @@
           5.498
         ],
         "realInterestRate": [
-          2.284,
-          4.332,
-          -0.705,
-          -0.929,
-          -1.003,
-          -1.39
+          2.2843955945852423,
+          4.332159588111728,
+          -0.7054710908305672,
+          -0.9286725551550745,
+          -1.0032650028733214,
+          -1.3902567222767281
         ],
         "primaryBalance": [
           -0.39,
@@ -9542,7 +9542,7 @@
       "defaults": {
         "realGdpGrowth": 2.912,
         "primaryBalance": -2.159,
-        "realInterestRate": 11.002,
+        "realInterestRate": 11.001818528747176,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -9582,12 +9582,12 @@
           2.403
         ],
         "realInterestRate": [
-          11.002,
-          5.76,
-          1.718,
-          0.71,
-          -0.657,
-          -0.074
+          11.001818528747176,
+          5.760213031914918,
+          1.7176568902351752,
+          0.7104770606072508,
+          -0.6566547192353611,
+          -0.07411243865228512
         ],
         "primaryBalance": [
           -2.159,
@@ -9641,7 +9641,7 @@
       "defaults": {
         "realGdpGrowth": 1.592,
         "primaryBalance": -1.173,
-        "realInterestRate": 1.197,
+        "realInterestRate": 1.1965098620791759,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -9681,12 +9681,12 @@
           1.99
         ],
         "realInterestRate": [
-          1.197,
-          0.554,
-          0.194,
-          -0.332,
-          -0.792,
-          -1.176
+          1.1965098620791759,
+          0.5542118402282359,
+          0.1940411728009961,
+          -0.33244028164403083,
+          -0.792011933619241,
+          -1.1758324933293762
         ],
         "primaryBalance": [
           -1.173,
@@ -9740,7 +9740,7 @@
       "defaults": {
         "realGdpGrowth": 3.636,
         "primaryBalance": -3.536,
-        "realInterestRate": -2.68,
+        "realInterestRate": -2.679767313019399,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -9780,12 +9780,12 @@
           4.848
         ],
         "realInterestRate": [
-          -2.68,
-          -0.034,
-          -1.022,
-          -1.615,
-          -5.335,
-          -2.368
+          -2.679767313019399,
+          -0.03415551408694206,
+          -1.0216073704902406,
+          -1.6153913052066038,
+          -5.335039006250486,
+          -2.36797141096734
         ],
         "primaryBalance": [
           -3.536,
@@ -9839,7 +9839,7 @@
       "defaults": {
         "realGdpGrowth": 2.227,
         "primaryBalance": -2.341,
-        "realInterestRate": -5.925,
+        "realInterestRate": -5.9248091367319455,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -9879,12 +9879,12 @@
           3.0
         ],
         "realInterestRate": [
-          -5.925,
-          -4.429,
-          -4.153,
-          -2.561,
-          -2.48,
-          0.361
+          -5.9248091367319455,
+          -4.428716708972969,
+          -4.152896288540486,
+          -2.5609245750405907,
+          -2.479901761320691,
+          0.3610035757557917
         ],
         "primaryBalance": [
           -2.341,
@@ -9938,7 +9938,7 @@
       "defaults": {
         "realGdpGrowth": 4.7,
         "primaryBalance": -1.179,
-        "realInterestRate": 1.204,
+        "realInterestRate": 1.2041711487289497,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -9978,12 +9978,12 @@
           4.3
         ],
         "realInterestRate": [
-          1.204,
-          1.943,
-          2.062,
-          2.14,
-          2.319,
-          2.479
+          1.2041711487289497,
+          1.9429208889912175,
+          2.0622130682231843,
+          2.140104797047959,
+          2.3190081655848793,
+          2.4792545306023595
         ],
         "primaryBalance": [
           -1.179,
@@ -10037,7 +10037,7 @@
       "defaults": {
         "realGdpGrowth": 3.022,
         "primaryBalance": -8.23,
-        "realInterestRate": -0.493,
+        "realInterestRate": -0.4929233198051497,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -10077,12 +10077,12 @@
           4.013
         ],
         "realInterestRate": [
-          -0.493,
-          0.615,
-          0.776,
-          0.818,
-          0.8,
-          0.734
+          -0.4929233198051497,
+          0.6151064018922625,
+          0.7757265413903092,
+          0.8175752275010106,
+          0.7996631389037612,
+          0.7336062516890562
         ],
         "primaryBalance": [
           -8.23,
@@ -10136,7 +10136,7 @@
       "defaults": {
         "realGdpGrowth": 5.5,
         "primaryBalance": -0.857,
-        "realInterestRate": 0.617,
+        "realInterestRate": 0.6169765832000573,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -10176,12 +10176,12 @@
           5.25
         ],
         "realInterestRate": [
-          0.617,
-          1.214,
-          2.343,
-          2.628,
-          2.62,
-          2.769
+          0.6169765832000573,
+          1.214140795373786,
+          2.343403407945166,
+          2.6280080643090287,
+          2.620048572690181,
+          2.768794038295308
         ],
         "primaryBalance": [
           -0.857,
@@ -10235,7 +10235,7 @@
       "defaults": {
         "realGdpGrowth": 3.7,
         "primaryBalance": -1.644,
-        "realInterestRate": 1.281,
+        "realInterestRate": 1.2811019413324187,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -10275,12 +10275,12 @@
           4.0
         ],
         "realInterestRate": [
-          1.281,
-          1.001,
-          0.996,
-          1.078,
-          1.041,
-          1.116
+          1.2811019413324187,
+          1.0012931854199714,
+          0.9955993514833894,
+          1.0783561643835649,
+          1.0408021108179621,
+          1.1160568976813945
         ],
         "primaryBalance": [
           -1.644,
@@ -10334,7 +10334,7 @@
       "defaults": {
         "realGdpGrowth": 3.67,
         "primaryBalance": -5.995,
-        "realInterestRate": -5.337,
+        "realInterestRate": -5.336743949044598,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -10374,12 +10374,12 @@
           1.605
         ],
         "realInterestRate": [
-          -5.337,
-          -3.825,
-          -1.025,
-          -1.015,
-          -1.018,
-          -1.022
+          -5.336743949044598,
+          -3.8252140681913183,
+          -1.025480747931462,
+          -1.0150164518782478,
+          -1.018380907982508,
+          -1.0216684100418427
         ],
         "primaryBalance": [
           -5.995,
@@ -10433,7 +10433,7 @@
       "defaults": {
         "realGdpGrowth": 4.417,
         "primaryBalance": 1.424,
-        "realInterestRate": 0.251,
+        "realInterestRate": 0.2508395551233056,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -10473,12 +10473,12 @@
           2.976
         ],
         "realInterestRate": [
-          0.251,
-          9.333,
-          8.461,
-          8.395,
-          9.734,
-          14.997
+          0.2508395551233056,
+          9.332538878550057,
+          8.46074608408902,
+          8.395181188597189,
+          9.734121864186873,
+          14.996608124851708
         ],
         "primaryBalance": [
           1.424,
@@ -10532,7 +10532,7 @@
       "defaults": {
         "realGdpGrowth": 3.4,
         "primaryBalance": -0.294,
-        "realInterestRate": 3.058,
+        "realInterestRate": 3.0579762441738323,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -10572,12 +10572,12 @@
           3.4
         ],
         "realInterestRate": [
-          3.058,
-          2.724,
-          3.012,
-          2.954,
-          3.319,
-          3.99
+          3.0579762441738323,
+          2.7243862104057825,
+          3.0120919183366235,
+          2.9543103448276264,
+          3.318863182158127,
+          3.989746161078034
         ],
         "primaryBalance": [
           -0.294,
@@ -10631,7 +10631,7 @@
       "defaults": {
         "realGdpGrowth": 1.639,
         "primaryBalance": 1.603,
-        "realInterestRate": 5.807,
+        "realInterestRate": 5.806543003352171,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -10671,12 +10671,12 @@
           2.015
         ],
         "realInterestRate": [
-          5.807,
-          6.333,
-          5.905,
-          5.791,
-          5.494,
-          5.593
+          5.806543003352171,
+          6.333434333120613,
+          5.904721130688317,
+          5.791118144797114,
+          5.494286436767104,
+          5.593259384319227
         ],
         "primaryBalance": [
           1.603,
@@ -10730,7 +10730,7 @@
       "defaults": {
         "realGdpGrowth": 0.666,
         "primaryBalance": 0.552,
-        "realInterestRate": -8.79,
+        "realInterestRate": -8.789883852052306,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -10770,12 +10770,12 @@
           0.662
         ],
         "realInterestRate": [
-          -8.79,
-          -2.26,
-          -0.232,
-          -0.665,
-          -0.784,
-          -6.439
+          -8.789883852052306,
+          -2.260303354269688,
+          -0.2319317006802546,
+          -0.6645305437168902,
+          -0.7844662914621048,
+          -6.439375661375646
         ],
         "primaryBalance": [
           0.552,
@@ -10829,7 +10829,7 @@
       "defaults": {
         "realGdpGrowth": 1.9,
         "primaryBalance": -3.079,
-        "realInterestRate": 0.887,
+        "realInterestRate": 0.8873983073983016,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -10869,12 +10869,12 @@
           3.5
         ],
         "realInterestRate": [
-          0.887,
-          -0.876,
-          -0.785,
-          -0.604,
-          -0.637,
-          -0.412
+          0.8873983073983016,
+          -0.8760655737704681,
+          -0.7846725607366767,
+          -0.604194731417329,
+          -0.6370004723665557,
+          -0.41172663732851333
         ],
         "primaryBalance": [
           -3.079,
@@ -10928,7 +10928,7 @@
       "defaults": {
         "realGdpGrowth": 5.261,
         "primaryBalance": 1.316,
-        "realInterestRate": 4.93,
+        "realInterestRate": 4.929675060403893,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -10968,12 +10968,12 @@
           5.014
         ],
         "realInterestRate": [
-          4.93,
-          9.02,
-          12.492,
-          4.903,
-          5.786,
-          4.846
+          4.929675060403893,
+          9.020461825678616,
+          12.491905545492221,
+          4.903197341288101,
+          5.786251000335074,
+          4.845786282229447
         ],
         "primaryBalance": [
           1.316,
@@ -11027,7 +11027,7 @@
       "defaults": {
         "realGdpGrowth": 2.8,
         "primaryBalance": -1.431,
-        "realInterestRate": -6.528,
+        "realInterestRate": -6.527626087993321,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -11067,12 +11067,12 @@
           3.0
         ],
         "realInterestRate": [
-          -6.528,
-          0.973,
-          1.742,
-          2.436,
-          2.047,
-          2.447
+          -6.527626087993321,
+          0.9729544034977833,
+          1.7421035866726164,
+          2.4355149306930723,
+          2.0468033886669845,
+          2.446739414833865
         ],
         "primaryBalance": [
           -1.431,
@@ -11126,7 +11126,7 @@
       "defaults": {
         "realGdpGrowth": 4.872,
         "primaryBalance": -1.254,
-        "realInterestRate": 0.899,
+        "realInterestRate": 0.8986043598842697,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -11166,12 +11166,12 @@
           4.004
         ],
         "realInterestRate": [
-          0.899,
-          1.121,
-          0.925,
-          0.822,
-          0.794,
-          0.894
+          0.8986043598842697,
+          1.1209352528922745,
+          0.9250217783326464,
+          0.821649216462883,
+          0.7935761492423365,
+          0.8936094227133928
         ],
         "primaryBalance": [
           -1.254,
@@ -11225,7 +11225,7 @@
       "defaults": {
         "realGdpGrowth": 0.519,
         "primaryBalance": -2.0,
-        "realInterestRate": 2.025,
+        "realInterestRate": 2.0248585598501734,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -11265,12 +11265,12 @@
           13.038
         ],
         "realInterestRate": [
-          2.025,
-          7.813,
-          6.831,
-          6.255,
-          7.18,
-          0.23
+          2.0248585598501734,
+          7.812972309955035,
+          6.83057134538525,
+          6.254634073459231,
+          7.180071805518118,
+          0.23035747720709931
         ],
         "primaryBalance": [
           -2.0,
@@ -11324,7 +11324,7 @@
       "defaults": {
         "realGdpGrowth": 2.995,
         "primaryBalance": -2.587,
-        "realInterestRate": -2.136,
+        "realInterestRate": -2.1362963819211878,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -11364,12 +11364,12 @@
           1.814
         ],
         "realInterestRate": [
-          -2.136,
-          -1.996,
-          -2.167,
-          -2.54,
-          -2.008,
-          -2.174
+          -2.1362963819211878,
+          -1.996431695147094,
+          -2.1674516097955676,
+          -2.5403769323624648,
+          -2.007599003289151,
+          -2.1742626307589497
         ],
         "primaryBalance": [
           -2.587,
@@ -11423,7 +11423,7 @@
       "defaults": {
         "realGdpGrowth": 2.396,
         "primaryBalance": -0.716,
-        "realInterestRate": 1.689,
+        "realInterestRate": 1.6890365709567812,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -11463,12 +11463,12 @@
           3.007
         ],
         "realInterestRate": [
-          1.689,
-          3.976,
-          5.715,
-          5.27,
-          5.545,
-          5.57
+          1.6890365709567812,
+          3.9758550469650045,
+          5.714635201034324,
+          5.2696969797360715,
+          5.5447680133164035,
+          5.56969345202134
         ],
         "primaryBalance": [
           -0.716,
@@ -11579,7 +11579,7 @@
       "defaults": {
         "realGdpGrowth": 2.956,
         "primaryBalance": -0.922,
-        "realInterestRate": 4.074,
+        "realInterestRate": 4.0743199651083195,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -11619,12 +11619,12 @@
           5.042
         ],
         "realInterestRate": [
-          4.074,
-          0.303,
-          -0.562,
-          -0.71,
-          -0.492,
-          -0.23
+          4.0743199651083195,
+          0.30292317619065035,
+          -0.5618780235808973,
+          -0.710278493599048,
+          -0.4919875969978227,
+          -0.22956107391277625
         ],
         "primaryBalance": [
           -0.922,
@@ -11678,7 +11678,7 @@
       "defaults": {
         "realGdpGrowth": 1.233,
         "primaryBalance": -1.976,
-        "realInterestRate": -1.537,
+        "realInterestRate": -1.5366679969549324,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -11718,12 +11718,12 @@
           1.185
         ],
         "realInterestRate": [
-          -1.537,
-          -0.575,
-          -0.319,
-          0.157,
-          0.293,
-          0.367
+          -1.5366679969549324,
+          -0.5747765015066242,
+          -0.3188766138991772,
+          0.15660694580401646,
+          0.2927701467797972,
+          0.36688554666663986
         ],
         "primaryBalance": [
           -1.976,
@@ -11777,7 +11777,7 @@
       "defaults": {
         "realGdpGrowth": 2.131,
         "primaryBalance": -2.988,
-        "realInterestRate": 0.226,
+        "realInterestRate": 0.22555000456827567,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -11817,12 +11817,12 @@
           2.187
         ],
         "realInterestRate": [
-          0.226,
-          0.449,
-          0.218,
-          0.519,
-          -0.671,
-          1.494
+          0.22555000456827567,
+          0.4488259895576219,
+          0.21812847558444481,
+          0.5187139766334781,
+          -0.6705054812272238,
+          1.494369134533935
         ],
         "primaryBalance": [
           -2.988,
@@ -11876,7 +11876,7 @@
       "defaults": {
         "realGdpGrowth": 3.84,
         "primaryBalance": 2.837,
-        "realInterestRate": 7.51,
+        "realInterestRate": 7.509995977242689,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -11916,12 +11916,12 @@
           3.53
         ],
         "realInterestRate": [
-          7.51,
-          11.589,
-          13.637,
-          13.361,
-          11.667,
-          14.245
+          7.509995977242689,
+          11.589299593312274,
+          13.637460497652842,
+          13.361442304729621,
+          11.666994876921134,
+          14.245296565070142
         ],
         "primaryBalance": [
           2.837,
@@ -11975,7 +11975,7 @@
       "defaults": {
         "realGdpGrowth": 6.728,
         "primaryBalance": -1.961,
-        "realInterestRate": 2.338,
+        "realInterestRate": 2.338437557857631,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -12015,12 +12015,12 @@
           6.0
         ],
         "realInterestRate": [
-          2.338,
-          2.652,
-          2.764,
-          2.305,
-          2.01,
-          1.776
+          2.338437557857631,
+          2.651694666226767,
+          2.764469881394782,
+          2.3050854926333963,
+          2.009721398946329,
+          1.7761227612276054
         ],
         "primaryBalance": [
           -1.961,
@@ -12074,7 +12074,7 @@
       "defaults": {
         "realGdpGrowth": 4.058,
         "primaryBalance": -1.648,
-        "realInterestRate": -10.011,
+        "realInterestRate": -10.010550097235138,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -12114,12 +12114,12 @@
           4.181
         ],
         "realInterestRate": [
-          -10.011,
-          4.84,
-          1.817,
-          1.531,
-          1.349,
-          1.433
+          -10.010550097235138,
+          4.840263763454167,
+          1.816905351908371,
+          1.531279857178025,
+          1.348772906357354,
+          1.4331916090244867
         ],
         "primaryBalance": [
           -1.648,
@@ -12173,7 +12173,7 @@
       "defaults": {
         "realGdpGrowth": 3.1,
         "primaryBalance": -2.284,
-        "realInterestRate": -0.282,
+        "realInterestRate": -0.28196892967292664,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -12213,12 +12213,12 @@
           3.0
         ],
         "realInterestRate": [
-          -0.282,
-          -0.192,
-          0.923,
-          1.82,
-          1.34,
-          1.598
+          -0.28196892967292664,
+          -0.19164767268823324,
+          0.922857785441189,
+          1.8199798484904939,
+          1.3403711523502837,
+          1.5976633604517287
         ],
         "primaryBalance": [
           -2.284,
@@ -12272,7 +12272,7 @@
       "defaults": {
         "realGdpGrowth": 1.475,
         "primaryBalance": 6.842,
-        "realInterestRate": 12.245,
+        "realInterestRate": 12.244879999999991,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -12312,12 +12312,12 @@
           1.146
         ],
         "realInterestRate": [
-          12.245,
-          5.692,
-          5.034,
-          5.432,
-          5.848,
-          6.078
+          12.244879999999991,
+          5.691527926585005,
+          5.034223478701816,
+          5.431567796138648,
+          5.848308588333162,
+          6.078247271722614
         ],
         "primaryBalance": [
           6.842,
@@ -12371,7 +12371,7 @@
       "defaults": {
         "realGdpGrowth": 3.452,
         "primaryBalance": 5.416,
-        "realInterestRate": 10.246,
+        "realInterestRate": 10.245793589528462,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -12411,12 +12411,12 @@
           2.676
         ],
         "realInterestRate": [
-          10.246,
-          17.695,
-          17.686,
-          16.868,
-          17.037,
-          18.866
+          10.245793589528462,
+          17.69478626935077,
+          17.686345770383504,
+          16.867622565775008,
+          17.037098051948043,
+          18.865735030900677
         ],
         "primaryBalance": [
           5.416,
@@ -12470,7 +12470,7 @@
       "defaults": {
         "realGdpGrowth": 3.603,
         "primaryBalance": 2.523,
-        "realInterestRate": 3.319,
+        "realInterestRate": 3.318509240190015,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -12510,12 +12510,12 @@
           4.5
         ],
         "realInterestRate": [
-          3.319,
-          2.08,
-          2.638,
-          2.636,
-          3.188,
-          3.17
+          3.318509240190015,
+          2.079866212149306,
+          2.6378114713810907,
+          2.636027114831929,
+          3.1876520481293857,
+          3.170289732294118
         ],
         "primaryBalance": [
           2.523,
@@ -12626,7 +12626,7 @@
       "defaults": {
         "realGdpGrowth": 3.84,
         "primaryBalance": -0.38,
-        "realInterestRate": 5.281,
+        "realInterestRate": 5.280641900250949,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -12666,12 +12666,12 @@
           4.54
         ],
         "realInterestRate": [
-          5.281,
-          4.053,
-          4.318,
-          4.605,
-          5.014,
-          4.425
+          5.280641900250949,
+          4.053026477565935,
+          4.318324469009638,
+          4.605360707716555,
+          5.013737804552987,
+          4.424603246412473
         ],
         "primaryBalance": [
           -0.38,
@@ -12725,7 +12725,7 @@
       "defaults": {
         "realGdpGrowth": 3.753,
         "primaryBalance": 1.187,
-        "realInterestRate": 0.345,
+        "realInterestRate": 0.3448369064968926,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -12765,12 +12765,12 @@
           3.1
         ],
         "realInterestRate": [
-          0.345,
-          2.746,
-          1.051,
-          1.101,
-          0.864,
-          0.506
+          0.3448369064968926,
+          2.7462780620532534,
+          1.0507604032049533,
+          1.1010226510261178,
+          0.8636690019696358,
+          0.5058709677419282
         ],
         "primaryBalance": [
           1.187,
@@ -12824,7 +12824,7 @@
       "defaults": {
         "realGdpGrowth": 4.2,
         "primaryBalance": 0.359,
-        "realInterestRate": 4.181,
+        "realInterestRate": 4.180872210421427,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -12864,12 +12864,12 @@
           3.5
         ],
         "realInterestRate": [
-          4.181,
-          4.004,
-          3.607,
-          3.481,
-          2.924,
-          3.023
+          4.180872210421427,
+          4.004249741838084,
+          3.6073680010639597,
+          3.48061227220422,
+          2.9238557521647834,
+          3.022925083376249
         ],
         "primaryBalance": [
           0.359,
@@ -12923,7 +12923,7 @@
       "defaults": {
         "realGdpGrowth": 2.82,
         "primaryBalance": -0.485,
-        "realInterestRate": 0.337,
+        "realInterestRate": 0.33683594137692285,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -12963,12 +12963,12 @@
           2.801
         ],
         "realInterestRate": [
-          0.337,
-          4.617,
-          3.965,
-          4.013,
-          2.412,
-          3.109
+          0.33683594137692285,
+          4.617223667533854,
+          3.965407378665886,
+          4.013291074312142,
+          2.412394063969603,
+          3.1088162253204876
         ],
         "primaryBalance": [
           -0.485,
@@ -13022,7 +13022,7 @@
       "defaults": {
         "realGdpGrowth": 4.066,
         "primaryBalance": -0.85,
-        "realInterestRate": 4.103,
+        "realInterestRate": 4.102808980815542,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -13062,12 +13062,12 @@
           6.006
         ],
         "realInterestRate": [
-          4.103,
-          5.172,
-          5.265,
-          5.093,
-          5.038,
-          5.0
+          4.102808980815542,
+          5.171754357425051,
+          5.265433420670562,
+          5.093239929000082,
+          5.038148301431278,
+          5.000375310305705
         ],
         "primaryBalance": [
           -0.85,
@@ -13121,7 +13121,7 @@
       "defaults": {
         "realGdpGrowth": 3.324,
         "primaryBalance": -4.204,
-        "realInterestRate": 8.107,
+        "realInterestRate": 8.106802666485269,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -13161,12 +13161,12 @@
           2.481
         ],
         "realInterestRate": [
-          8.107,
-          2.701,
-          1.076,
-          2.029,
-          2.12,
-          2.074
+          8.106802666485269,
+          2.7008623155332145,
+          1.0761860060655826,
+          2.028542169684777,
+          2.1198531797072873,
+          2.074297194314778
         ],
         "primaryBalance": [
           -4.204,
@@ -13220,7 +13220,7 @@
       "defaults": {
         "realGdpGrowth": 1.93,
         "primaryBalance": 1.693,
-        "realInterestRate": -1.061,
+        "realInterestRate": -1.0608052855204275,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -13260,12 +13260,12 @@
           1.6
         ],
         "realInterestRate": [
-          -1.061,
-          -0.527,
-          -0.487,
-          -0.181,
-          0.1,
-          0.17
+          -1.0608052855204275,
+          -0.52685714285714,
+          -0.4868279026741362,
+          -0.18119464001817853,
+          0.0996930245839911,
+          0.17041708622609342
         ],
         "primaryBalance": [
           1.693,
@@ -13319,7 +13319,7 @@
       "defaults": {
         "realGdpGrowth": -0.1,
         "primaryBalance": 0.371,
-        "realInterestRate": 6.401,
+        "realInterestRate": 6.401313811724085,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -13359,12 +13359,12 @@
           0.8
         ],
         "realInterestRate": [
-          6.401,
-          6.114,
-          1.885,
-          1.955,
-          1.987,
-          1.924
+          6.401313811724085,
+          6.114332924684174,
+          1.8846094194282292,
+          1.955107913669063,
+          1.98736578755343,
+          1.9240843507214
         ],
         "primaryBalance": [
           0.371,
@@ -13418,7 +13418,7 @@
       "defaults": {
         "realGdpGrowth": -8.646,
         "primaryBalance": -2.108,
-        "realInterestRate": -8.99,
+        "realInterestRate": -8.990423810329418,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -13458,12 +13458,12 @@
           4.977
         ],
         "realInterestRate": [
-          -8.99,
-          -6.462,
-          -6.151,
-          4.575,
-          10.6,
-          13.533
+          -8.990423810329418,
+          -6.4620792079207785,
+          -6.151343556631705,
+          4.575384280245798,
+          10.59969656908204,
+          13.532857323128411
         ],
         "primaryBalance": [
           -2.108,
@@ -13517,7 +13517,7 @@
       "defaults": {
         "realGdpGrowth": 0.694,
         "primaryBalance": -3.364,
-        "realInterestRate": -2.615,
+        "realInterestRate": -2.614638277496162,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -13557,12 +13557,12 @@
           3.069
         ],
         "realInterestRate": [
-          -2.615,
-          0.92,
-          0.728,
-          2.52,
-          2.639,
-          3.039
+          -2.614638277496162,
+          0.9202733745580227,
+          0.7282069791471057,
+          2.519556178398563,
+          2.639494030006073,
+          3.039053315900375
         ],
         "primaryBalance": [
           -3.364,
@@ -13616,7 +13616,7 @@
       "defaults": {
         "realGdpGrowth": 1.091,
         "primaryBalance": -0.811,
-        "realInterestRate": 7.531,
+        "realInterestRate": 7.53085368549653,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -13656,12 +13656,12 @@
           1.0
         ],
         "realInterestRate": [
-          7.531,
-          4.704,
-          3.782,
-          4.514,
-          4.698,
-          4.468
+          7.53085368549653,
+          4.703768735271008,
+          3.782093078195148,
+          4.514456250264565,
+          4.697694581280776,
+          4.46816176470588
         ],
         "primaryBalance": [
           -0.811,
@@ -13715,7 +13715,7 @@
       "defaults": {
         "realGdpGrowth": 7.233,
         "primaryBalance": -2.147,
-        "realInterestRate": 7.245,
+        "realInterestRate": 7.2446202145610705,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -13755,12 +13755,12 @@
           6.8
         ],
         "realInterestRate": [
-          7.245,
-          7.277,
-          5.548,
-          4.493,
-          2.685,
-          -2.307
+          7.2446202145610705,
+          7.27661082230977,
+          5.5476552174364535,
+          4.4926686839919405,
+          2.6847135521321785,
+          -2.3074464822425367
         ],
         "primaryBalance": [
           -2.147,
@@ -13871,7 +13871,7 @@
       "defaults": {
         "realGdpGrowth": 1.3,
         "primaryBalance": 1.404,
-        "realInterestRate": 31.695,
+        "realInterestRate": 31.695351294241924,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -13911,12 +13911,12 @@
           1.28
         ],
         "realInterestRate": [
-          31.695,
+          31.695351294241924,
           null,
-          0.03,
-          0.077,
-          0.09,
-          0.042
+          0.030314377149909255,
+          0.07653987200688661,
+          0.09016118047671107,
+          0.04188280194004079
         ],
         "primaryBalance": [
           1.404,
@@ -13970,7 +13970,7 @@
       "defaults": {
         "realGdpGrowth": 3.115,
         "primaryBalance": -3.023,
-        "realInterestRate": -5.593,
+        "realInterestRate": -5.593312369964066,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -14010,12 +14010,12 @@
           3.55
         ],
         "realInterestRate": [
-          -5.593,
-          4.044,
-          2.02,
-          1.722,
-          2.081,
-          2.258
+          -5.593312369964066,
+          4.043558909748635,
+          2.0203767724122246,
+          1.7219972216977464,
+          2.081077053518654,
+          2.2578550332267078
         ],
         "primaryBalance": [
           -3.023,
@@ -14069,7 +14069,7 @@
       "defaults": {
         "realGdpGrowth": 2.173,
         "primaryBalance": -1.407,
-        "realInterestRate": 2.737,
+        "realInterestRate": 2.7366069974339657,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -14109,12 +14109,12 @@
           4.589
         ],
         "realInterestRate": [
-          2.737,
-          2.932,
-          3.102,
-          3.843,
-          2.724,
-          2.837
+          2.7366069974339657,
+          2.9319396463749037,
+          3.102233462976689,
+          3.842735732414071,
+          2.7242740740740734,
+          2.8365105845934213
         ],
         "primaryBalance": [
           -1.407,
@@ -14168,7 +14168,7 @@
       "defaults": {
         "realGdpGrowth": 2.835,
         "primaryBalance": -1.011,
-        "realInterestRate": 0.851,
+        "realInterestRate": 0.8508814313984203,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -14208,12 +14208,12 @@
           3.546
         ],
         "realInterestRate": [
-          0.851,
-          1.943,
-          1.559,
-          1.905,
-          2.795,
-          2.822
+          0.8508814313984203,
+          1.9426795028142596,
+          1.559154952522812,
+          1.9049774216190807,
+          2.794838736940952,
+          2.8222953413142626
         ],
         "primaryBalance": [
           -1.011,
@@ -14267,7 +14267,7 @@
       "defaults": {
         "realGdpGrowth": 1.521,
         "primaryBalance": 0.101,
-        "realInterestRate": 8.545,
+        "realInterestRate": 8.545010793601481,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -14307,12 +14307,12 @@
           3.291
         ],
         "realInterestRate": [
-          8.545,
-          4.115,
-          2.744,
-          2.034,
-          2.311,
-          1.033
+          8.545010793601481,
+          4.115168294679394,
+          2.744415989786675,
+          2.033756829975575,
+          2.3109901168191893,
+          1.0332847649620724
         ],
         "primaryBalance": [
           0.101,
@@ -14366,7 +14366,7 @@
       "defaults": {
         "realGdpGrowth": 4.55,
         "primaryBalance": 1.389,
-        "realInterestRate": 5.653,
+        "realInterestRate": 5.6527651858567785,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -14406,12 +14406,12 @@
           4.464
         ],
         "realInterestRate": [
-          5.653,
-          2.747,
-          3.416,
-          3.301,
-          3.81,
-          3.247
+          5.6527651858567785,
+          2.7465809167024124,
+          3.416238616504841,
+          3.300714267100968,
+          3.809931705698566,
+          3.247342388593877
         ],
         "primaryBalance": [
           1.389,
@@ -14522,7 +14522,7 @@
       "defaults": {
         "realGdpGrowth": 0.601,
         "primaryBalance": -3.057,
-        "realInterestRate": -2.242,
+        "realInterestRate": -2.2417027965221936,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -14562,12 +14562,12 @@
           1.8
         ],
         "realInterestRate": [
-          -2.242,
-          0.022,
-          -0.193,
-          0.517,
-          0.867,
-          0.897
+          -2.2417027965221936,
+          0.02166026078807004,
+          -0.1927634666503697,
+          0.5171269089934816,
+          0.8674659978667565,
+          0.8968762148053422
         ],
         "primaryBalance": [
           -3.057,
@@ -14621,7 +14621,7 @@
       "defaults": {
         "realGdpGrowth": 2.0,
         "primaryBalance": -1.737,
-        "realInterestRate": -1.821,
+        "realInterestRate": -1.8205494005160028,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -14661,12 +14661,12 @@
           2.1
         ],
         "realInterestRate": [
-          -1.821,
-          -0.36,
-          -0.45,
-          0.064,
-          0.126,
-          0.484
+          -1.8205494005160028,
+          -0.36008993385412413,
+          -0.4495312093727333,
+          0.06443139773109063,
+          0.12598189605419474,
+          0.4837142684838813
         ],
         "primaryBalance": [
           -1.737,
@@ -14720,7 +14720,7 @@
       "defaults": {
         "realGdpGrowth": 2.785,
         "primaryBalance": -2.821,
-        "realInterestRate": -2.938,
+        "realInterestRate": -2.938227156961948,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -14760,12 +14760,12 @@
           2.978
         ],
         "realInterestRate": [
-          -2.938,
-          -1.371,
-          -1.341,
-          -1.541,
-          -1.27,
-          -0.928
+          -2.938227156961948,
+          -1.371490096359762,
+          -1.3405564087796917,
+          -1.5409284239716547,
+          -1.2699731519491775,
+          -0.9281974946460769
         ],
         "primaryBalance": [
           -2.821,
@@ -14819,7 +14819,7 @@
       "defaults": {
         "realGdpGrowth": 1.049,
         "primaryBalance": 0.626,
-        "realInterestRate": 2.209,
+        "realInterestRate": 2.2092864499885456,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -14859,12 +14859,12 @@
           1.808
         ],
         "realInterestRate": [
-          2.209,
-          3.653,
-          4.361,
-          4.261,
-          4.196,
-          4.125
+          2.2092864499885456,
+          3.6529859729595993,
+          4.360781186094065,
+          4.261191338865045,
+          4.196399833484343,
+          4.124859270797843
         ],
         "primaryBalance": [
           0.626,
@@ -14918,7 +14918,7 @@
       "defaults": {
         "realGdpGrowth": 4.141,
         "primaryBalance": 3.586,
-        "realInterestRate": 2.188,
+        "realInterestRate": 2.187538111966991,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -14958,12 +14958,12 @@
           3.037
         ],
         "realInterestRate": [
-          2.188,
-          -6.688,
-          0.944,
-          1.686,
-          1.794,
-          2.559
+          2.187538111966991,
+          -6.68762061985203,
+          0.9442711708284257,
+          1.6858282857983076,
+          1.7943334860283988,
+          2.559196126568475
         ],
         "primaryBalance": [
           3.586,
@@ -15017,7 +15017,7 @@
       "defaults": {
         "realGdpGrowth": 2.09,
         "primaryBalance": 0.29,
-        "realInterestRate": 0.087,
+        "realInterestRate": 0.0874978343771371,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -15057,12 +15057,12 @@
           1.7
         ],
         "realInterestRate": [
-          0.087,
-          -0.089,
-          0.042,
-          0.708,
-          0.715,
-          0.755
+          0.0874978343771371,
+          -0.08933487822517794,
+          0.0423294243624639,
+          0.7077579662456479,
+          0.7149950184522025,
+          0.7547584762403359
         ],
         "primaryBalance": [
           0.29,
@@ -15116,7 +15116,7 @@
       "defaults": {
         "realGdpGrowth": 2.039,
         "primaryBalance": -7.486,
-        "realInterestRate": -1.235,
+        "realInterestRate": -1.2348851869606992,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -15156,12 +15156,12 @@
           2.461
         ],
         "realInterestRate": [
-          -1.235,
-          1.398,
-          1.663,
-          1.702,
-          1.725,
-          1.826
+          -1.2348851869606992,
+          1.3978131208997269,
+          1.662559926647189,
+          1.7021463975651852,
+          1.7250983095844497,
+          1.825794867770525
         ],
         "primaryBalance": [
           -7.486,
@@ -15215,7 +15215,7 @@
       "defaults": {
         "realGdpGrowth": 1.963,
         "primaryBalance": 0.414,
-        "realInterestRate": 3.009,
+        "realInterestRate": 3.0094052753127043,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -15255,12 +15255,12 @@
           1.5
         ],
         "realInterestRate": [
-          3.009,
-          2.828,
-          2.975,
-          3.192,
-          3.339,
-          3.163
+          3.0094052753127043,
+          2.827611725820822,
+          2.975355817006897,
+          3.192450243186884,
+          3.3388886572197185,
+          3.16335516645605
         ],
         "primaryBalance": [
           0.414,
@@ -15314,7 +15314,7 @@
       "defaults": {
         "realGdpGrowth": 3.0,
         "primaryBalance": -8.434,
-        "realInterestRate": 1.387,
+        "realInterestRate": 1.387091654543049,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -15354,12 +15354,12 @@
           2.7
         ],
         "realInterestRate": [
-          1.387,
-          1.562,
-          1.788,
-          1.891,
-          2.009,
-          2.174
+          1.387091654543049,
+          1.561578373156336,
+          1.788023088023083,
+          1.890692096847868,
+          2.0094729391988864,
+          2.173525106917684
         ],
         "primaryBalance": [
           -8.434,
@@ -15413,7 +15413,7 @@
       "defaults": {
         "realGdpGrowth": 0.713,
         "primaryBalance": -3.991,
-        "realInterestRate": -11.353,
+        "realInterestRate": -11.352777923511248,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -15453,12 +15453,12 @@
           4.507
         ],
         "realInterestRate": [
-          -11.353,
-          -5.091,
-          -3.588,
-          1.091,
-          -0.041,
-          -4.403
+          -11.352777923511248,
+          -5.090622162552217,
+          -3.587628250455832,
+          1.090715585893065,
+          -0.04090404040404394,
+          -4.403368724782597
         ],
         "primaryBalance": [
           -3.991,
@@ -15512,7 +15512,7 @@
       "defaults": {
         "realGdpGrowth": 3.927,
         "primaryBalance": -0.024,
-        "realInterestRate": -14.514,
+        "realInterestRate": -14.513561791383234,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -15552,12 +15552,12 @@
           2.858
         ],
         "realInterestRate": [
-          -14.514,
-          -7.661,
-          3.172,
-          19.235,
-          9.09,
-          15.368
+          -14.513561791383234,
+          -7.660636626705264,
+          3.1724820542142096,
+          19.235326979346688,
+          9.089740057060647,
+          15.367564787448561
         ],
         "primaryBalance": [
           -0.024,
@@ -15611,7 +15611,7 @@
       "defaults": {
         "realGdpGrowth": 1.963,
         "primaryBalance": -2.492,
-        "realInterestRate": -0.074,
+        "realInterestRate": -0.07410032343931894,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -15651,12 +15651,12 @@
           1.754
         ],
         "realInterestRate": [
-          -0.074,
-          0.447,
-          -1.067,
-          -1.206,
-          -1.712,
-          -1.926
+          -0.07410032343931894,
+          0.4466725654079573,
+          -1.0674236928318703,
+          -1.2056917409139611,
+          -1.711921913025083,
+          -1.9260970717147718
         ],
         "primaryBalance": [
           -2.492,
@@ -15710,7 +15710,7 @@
       "defaults": {
         "realGdpGrowth": 1.342,
         "primaryBalance": 0.336,
-        "realInterestRate": -0.152,
+        "realInterestRate": -0.15172626718757964,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -15750,12 +15750,12 @@
           1.225
         ],
         "realInterestRate": [
-          -0.152,
-          -0.238,
-          -0.377,
-          -0.482,
-          -0.511,
-          -0.528
+          -0.15172626718757964,
+          -0.23797823433158172,
+          -0.3766065328778656,
+          -0.48155629321506854,
+          -0.5114285714285738,
+          -0.5279927113702509
         ],
         "primaryBalance": [
           0.336,
@@ -15785,7 +15785,7 @@
     },
     {
       "iso": "stp",
-      "name": "S\u00e3o Tom\u00e9 and Pr\u00edncipe, Democratic Republic of",
+      "name": "São Tomé and Príncipe, Democratic Republic of",
       "baselineYear": 2026,
       "startingDebtPct": 55.691,
       "historical": [
@@ -15809,7 +15809,7 @@
       "defaults": {
         "realGdpGrowth": 3.4,
         "primaryBalance": 1.893,
-        "realInterestRate": -2.835,
+        "realInterestRate": -2.8347093785351385,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -15849,12 +15849,12 @@
           3.25
         ],
         "realInterestRate": [
-          -2.835,
-          2.139,
-          6.184,
-          5.815,
-          4.523,
-          6.104
+          -2.8347093785351385,
+          2.1388084853291023,
+          6.184106206634743,
+          5.815010661545594,
+          4.522739502800799,
+          6.104402211643345
         ],
         "primaryBalance": [
           1.893,
@@ -15965,7 +15965,7 @@
       "defaults": {
         "realGdpGrowth": 6.0,
         "primaryBalance": -1.851,
-        "realInterestRate": -1.77,
+        "realInterestRate": -1.7700957934193906,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -16005,12 +16005,12 @@
           4.5
         ],
         "realInterestRate": [
-          -1.77,
-          -1.811,
-          1.305,
-          1.417,
-          0.719,
-          0.484
+          -1.7700957934193906,
+          -1.8110806363137777,
+          1.3047971306881845,
+          1.417008722421742,
+          0.7185525560022832,
+          0.4841339445883941
         ],
         "primaryBalance": [
           -1.851,
@@ -16064,7 +16064,7 @@
       "defaults": {
         "realGdpGrowth": 5.94,
         "primaryBalance": -0.506,
-        "realInterestRate": 2.76,
+        "realInterestRate": 2.7596684104627567,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -16104,12 +16104,12 @@
           6.274
         ],
         "realInterestRate": [
-          2.76,
-          2.281,
-          2.216,
-          2.378,
-          2.473,
-          1.592
+          2.7596684104627567,
+          2.2814331814262845,
+          2.216001831656089,
+          2.377867043265569,
+          2.4729257607031263,
+          1.5921877130004036
         ],
         "primaryBalance": [
           -0.506,
@@ -16163,7 +16163,7 @@
       "defaults": {
         "realGdpGrowth": 1.5,
         "primaryBalance": -1.026,
-        "realInterestRate": 3.207,
+        "realInterestRate": 3.2072273324572853,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -16203,12 +16203,12 @@
           2.5
         ],
         "realInterestRate": [
-          3.207,
-          2.556,
-          2.277,
-          2.151,
-          1.934,
-          1.615
+          3.2072273324572853,
+          2.5564873276545885,
+          2.2769171335889293,
+          2.151147036945189,
+          1.933528217814584,
+          1.6153370350125096
         ],
         "primaryBalance": [
           -1.026,
@@ -16322,7 +16322,7 @@
       "defaults": {
         "realGdpGrowth": 5.0,
         "primaryBalance": -4.154,
-        "realInterestRate": 0.885,
+        "realInterestRate": 0.8850653164235833,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -16362,12 +16362,12 @@
           5.5
         ],
         "realInterestRate": [
-          0.885,
-          1.991,
-          2.164,
-          2.018,
-          0.682,
-          1.065
+          0.8850653164235833,
+          1.9905528244132942,
+          2.1636480421232784,
+          2.018361145865488,
+          0.6816083172789478,
+          1.0653856716212884
         ],
         "primaryBalance": [
           -4.154,
@@ -16421,7 +16421,7 @@
       "defaults": {
         "realGdpGrowth": 2.323,
         "primaryBalance": -7.995,
-        "realInterestRate": -1.286,
+        "realInterestRate": -1.286026507959681,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -16461,12 +16461,12 @@
           1.254
         ],
         "realInterestRate": [
-          -1.286,
-          -1.224,
-          -0.902,
-          -0.908,
-          -0.863,
-          -0.853
+          -1.286026507959681,
+          -1.223622628352261,
+          -0.9015287163394947,
+          -0.9076234294236651,
+          -0.8629913908319353,
+          -0.8525138249532049
         ],
         "primaryBalance": [
           -7.995,
@@ -16520,7 +16520,7 @@
       "defaults": {
         "realGdpGrowth": 0.766,
         "primaryBalance": -0.849,
-        "realInterestRate": -0.291,
+        "realInterestRate": -0.2910781019816566,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -16560,12 +16560,12 @@
           1.79
         ],
         "realInterestRate": [
-          -0.291,
-          2.973,
-          3.371,
-          4.692,
-          4.211,
-          4.117
+          -0.2910781019816566,
+          2.9732481161900637,
+          3.3710740633449143,
+          4.692108215886859,
+          4.210737131533326,
+          4.116571266717561
         ],
         "primaryBalance": [
           -0.849,
@@ -16619,7 +16619,7 @@
       "defaults": {
         "realGdpGrowth": 2.113,
         "primaryBalance": -3.397,
-        "realInterestRate": 2.36,
+        "realInterestRate": 2.360499458648091,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -16659,12 +16659,12 @@
           1.53
         ],
         "realInterestRate": [
-          2.36,
-          3.069,
-          0.344,
-          -0.483,
-          -1.29,
-          -1.595
+          2.360499458648091,
+          3.0694203035158685,
+          0.34382042150342684,
+          -0.48286381025248737,
+          -1.2899340436996143,
+          -1.5947543574658551
         ],
         "primaryBalance": [
           -3.397,
@@ -16811,7 +16811,7 @@
     },
     {
       "iso": "tur",
-      "name": "T\u00fcrkiye, Republic of",
+      "name": "Türkiye, Republic of",
       "baselineYear": 2026,
       "startingDebtPct": 23.478,
       "historical": [
@@ -16835,7 +16835,7 @@
       "defaults": {
         "realGdpGrowth": 3.366,
         "primaryBalance": -0.336,
-        "realInterestRate": 10.952,
+        "realInterestRate": 10.95180875713433,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -16875,12 +16875,12 @@
           4.023
         ],
         "realInterestRate": [
-          10.952,
-          7.893,
-          4.221,
-          3.217,
-          5.384,
-          0.966
+          10.95180875713433,
+          7.892564357598775,
+          4.22124366029597,
+          3.2169856489108417,
+          5.384127211703338,
+          0.9663367092218822
         ],
         "primaryBalance": [
           -0.336,
@@ -16934,7 +16934,7 @@
       "defaults": {
         "realGdpGrowth": 7.508,
         "primaryBalance": -1.379,
-        "realInterestRate": 6.265,
+        "realInterestRate": 6.264548312119533,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -16974,12 +16974,12 @@
           5.887
         ],
         "realInterestRate": [
-          6.265,
-          6.531,
-          6.845,
-          5.603,
-          7.269,
-          7.063
+          6.264548312119533,
+          6.530598158727852,
+          6.844666715715131,
+          5.603039342195526,
+          7.2691126244106785,
+          7.062817216583639
         ],
         "primaryBalance": [
           -1.379,
@@ -17033,7 +17033,7 @@
       "defaults": {
         "realGdpGrowth": 2.0,
         "primaryBalance": -13.263,
-        "realInterestRate": 2.519,
+        "realInterestRate": 2.518690170763338,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -17073,12 +17073,12 @@
           3.6
         ],
         "realInterestRate": [
-          2.519,
-          3.865,
-          0.289,
-          1.835,
-          -0.076,
-          0.082
+          2.518690170763338,
+          3.864808302668843,
+          0.28900396779085735,
+          1.8353755757647194,
+          -0.0764701868251838,
+          0.0816400563232289
         ],
         "primaryBalance": [
           -13.263,
@@ -17132,7 +17132,7 @@
       "defaults": {
         "realGdpGrowth": 3.143,
         "primaryBalance": 5.64,
-        "realInterestRate": 11.175,
+        "realInterestRate": 11.174614734756915,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -17172,12 +17172,12 @@
           4.039
         ],
         "realInterestRate": [
-          11.175,
-          19.656,
-          18.551,
-          18.055,
-          21.686,
-          21.068
+          11.174614734756915,
+          19.656157589285716,
+          18.551281199163363,
+          18.05454140016687,
+          21.685776260234224,
+          21.067743773175017
         ],
         "primaryBalance": [
           5.64,
@@ -17231,7 +17231,7 @@
       "defaults": {
         "realGdpGrowth": 0.797,
         "primaryBalance": -1.231,
-        "realInterestRate": 0.815,
+        "realInterestRate": 0.8147327690683825,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -17271,12 +17271,12 @@
           1.411
         ],
         "realInterestRate": [
-          0.815,
-          1.414,
-          1.712,
-          2.223,
-          2.304,
-          2.37
+          0.8147327690683825,
+          1.4143720851639063,
+          1.712097148292635,
+          2.2232154198502663,
+          2.3042288427907565,
+          2.3695942876572618
         ],
         "primaryBalance": [
           -1.231,
@@ -17330,7 +17330,7 @@
       "defaults": {
         "realGdpGrowth": 2.324,
         "primaryBalance": -3.668,
-        "realInterestRate": 0.86,
+        "realInterestRate": 0.8595855221736004,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -17370,12 +17370,12 @@
           1.755
         ],
         "realInterestRate": [
-          0.86,
-          1.514,
-          2.022,
-          1.9,
-          1.831,
-          1.854
+          0.8595855221736004,
+          1.5139321519148208,
+          2.0221798780487577,
+          1.899505032769766,
+          1.8310826846311246,
+          1.853900084235094
         ],
         "primaryBalance": [
           -3.668,
@@ -17429,7 +17429,7 @@
       "defaults": {
         "realGdpGrowth": 1.8,
         "primaryBalance": -1.481,
-        "realInterestRate": 1.25,
+        "realInterestRate": 1.249679453014374,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -17469,12 +17469,12 @@
           2.218
         ],
         "realInterestRate": [
-          1.25,
-          2.68,
-          2.737,
-          2.307,
-          2.221,
-          2.239
+          1.249679453014374,
+          2.6804094917284083,
+          2.7374344497324676,
+          2.307438314591903,
+          2.221006323343433,
+          2.239156263859754
         ],
         "primaryBalance": [
           -1.481,
@@ -17528,7 +17528,7 @@
       "defaults": {
         "realGdpGrowth": 6.474,
         "primaryBalance": 0.192,
-        "realInterestRate": 3.073,
+        "realInterestRate": 3.0732386916214827,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -17568,12 +17568,12 @@
           5.701
         ],
         "realInterestRate": [
-          3.073,
-          -0.18,
-          1.35,
-          0.277,
-          1.061,
-          1.236
+          3.0732386916214827,
+          -0.18041834061135464,
+          1.3501329775405857,
+          0.2774171331134001,
+          1.0606359223300776,
+          1.2364825566210325
         ],
         "primaryBalance": [
           0.192,
@@ -17627,7 +17627,7 @@
       "defaults": {
         "realGdpGrowth": 3.528,
         "primaryBalance": -3.31,
-        "realInterestRate": 0.961,
+        "realInterestRate": 0.9614826466062487,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -17667,12 +17667,12 @@
           2.457
         ],
         "realInterestRate": [
-          0.961,
-          1.85,
-          2.267,
-          2.403,
-          2.465,
-          2.411
+          0.9614826466062487,
+          1.8498300106388088,
+          2.266709184124438,
+          2.4028522055095314,
+          2.464511824427018,
+          2.41092219702006
         ],
         "primaryBalance": [
           -3.31,
@@ -17702,7 +17702,7 @@
     },
     {
       "iso": "ven",
-      "name": "Venezuela, Rep\u00fablica Bolivariana de",
+      "name": "Venezuela, República Bolivariana de",
       "baselineYear": 2026,
       "startingDebtPct": 308.747,
       "historical": [
@@ -17758,7 +17758,7 @@
       "defaults": {
         "realGdpGrowth": 7.1,
         "primaryBalance": -1.123,
-        "realInterestRate": 1.208,
+        "realInterestRate": 1.2076641613923966,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -17798,12 +17798,12 @@
           5.39
         ],
         "realInterestRate": [
-          1.208,
-          1.643,
-          1.55,
-          1.836,
-          2.072,
-          2.151
+          1.2076641613923966,
+          1.6425847599865762,
+          1.5497056697304723,
+          1.835640273013417,
+          2.071799812030073,
+          2.1506327762644606
         ],
         "primaryBalance": [
           -1.123,
@@ -17889,7 +17889,7 @@
       "defaults": {
         "realGdpGrowth": 4.972,
         "primaryBalance": 0.577,
-        "realInterestRate": 2.921,
+        "realInterestRate": 2.9212503141780033,
         "realFxAppreciation": 0,
         "fcuShare": 0
       },
@@ -17929,12 +17929,12 @@
           4.246
         ],
         "realInterestRate": [
-          2.921,
-          3.074,
-          3.121,
-          3.118,
-          3.151,
-          3.196
+          2.9212503141780033,
+          3.0735800911818156,
+          3.1211417240962325,
+          3.1183711110561063,
+          3.1511515689157,
+          3.195989667973298
         ],
         "primaryBalance": [
           0.577,

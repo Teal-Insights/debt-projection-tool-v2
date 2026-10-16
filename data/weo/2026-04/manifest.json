@@ -1,0 +1,12 @@
+{
+  "vintage": "IMF WEO April 2026",
+  "legacy_raw_path": "data/weo_latest.xlsx",
+  "raw_bytes": 5585205,
+  "raw_sha256": "b29239cb48f8b895d1e526070c4fde01147bc8f6bd3b86f636363bb6bd87fe7a",
+  "source_url": "https://data.imf.org/-/media/iData/External-Storage/Documents/2F78EE59F79143A7921E5E203D3AAA80/en/WEOApr2026all.xlsx",
+  "archived_files": {
+    "weo-latest-base.json": "d924e6515978fd5be836820db53218e0d80cd082a6f866cd259470cf3d364d53",
+    "countries.json": "d924e6515978fd5be836820db53218e0d80cd082a6f866cd259470cf3d364d53",
+    "weo-extract-caveats.txt": "ed1231c24026e3a5c2f09c984cf3e9043e8d99229d480b567ab2bd061ae72d4b"
+  }
+}
