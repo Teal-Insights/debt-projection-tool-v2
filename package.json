@@ -3,7 +3,7 @@
   "private": true,
   "version": "2.0.0",
   "type": "module",
-  "description": "Debt Projection Tool, Version 2. Uses a fixed IMF WEO April 2026 vintage across 170 fully projectable economies, with source-transparent defaults and deterministic user scenarios.",
+  "description": "Debt Projection Tool, Version 2. Uses the fixed IMF WEO October 2026 vintage with source-transparent defaults and deterministic user scenarios.",
   "homepage": "https://<owner>.github.io/<repo-name>/",
   "scripts": {
     "dev": "vite",
@@ -11,7 +11,8 @@
     "build:fx-share": "node scripts/build-fx-share.mjs",
     "preview": "vite preview",
     "lint": "eslint . --ext .ts,.tsx",
-    "test": "vitest"
+    "test": "vitest",
+    "build:weo": "python3 scripts/extract-weo.py --source data/weo/2026-10/WEOOct2026all.xlsx --expected-sha256 2aa4f70a05931197b41ed7e0202dc56eee8d816858ac14521e4f8f5dbc38696c --vintage 2026-10 --output-dir . --previous data/weo/2026-04/countries.json --fx-share src/data/fx-share.json"
   },
   "dependencies": {
     "d3": "^7.8.5",

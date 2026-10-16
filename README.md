@@ -1,86 +1,76 @@
-# Debt Projection Tool — Version 2
+# Debt Projection Tool, Version 2
 
-A working React app, sibling to v1 (`FT Tool`) with the same debt-dynamics identity and a fixed **IMF WEO April 2026** vintage. The extract contains 189 economies; the six-year UI shows the 170 with complete required inputs and a complete debt path.
+A React app using the fixed **IMF WEO October 2026** full database. It retains the FT 2014 debt-dynamics identity, traceable defaults and deterministic scenarios. The source has 197 economies, the extract retains 191 with a 2025 debt anchor, and the six-year selector offers **169 economies** with complete required inputs and debt paths.
 
-## What's different from v1
+The modeling windows remain unchanged: the pre-2026 WEO path covers 2022–2025, and the scenario and published baseline cover 2026–2031. Pre-2026 values may be actuals, estimates or projections. Their status varies by country and series; raw `LATEST_ACTUAL_ANNUAL_DATA` metadata is retained in the extract, including fiscal-year strings and 0 for an entirely estimated series.
 
-
-| Item                      | v1 (FT Tool)                                | v2 (This One)                                        |
-| ------------------------- | ------------------------------------------- | ---------------------------------------------------- |
-| Data source               | FT 2014 bundle (= WEO Oct 2014, frozen)     | **IMF WEO April 2026** (fixed vintage)               |
-| Countries                 | Selected 5 (USA, UK, Japan, Greece, Mexico) | **189 in WEO; 170 fully projectable in the six-year UI** |
-| Baseline year             | 2014                                        | **2026**                                             |
-| Horizon                   | 2014–2019                                   | **2026–2031** (last year = last WEO projection year) |
-| Baseline line on chart    | engine projection from defaults             | **WEO's own published debt path**                    |
-| `realInterestRate` source | FT-bundled per-country                      | **Implicitly back-solved** from WEO debt path        |
-
-
-## How the baseline line works
-
-In **v1**, the blue "baseline" line on the chart was an engine projection using the country's default slider values. v2 draws the **WEO's own published debt-to-GDP path** directly from `country.baselineProjection`. The amber line is the deterministic engine scenario.
-
-Reset values vary year by year. Growth and primary balance come directly from WEO; the effective real interest rate is derived for each year so the simplified identity reproduces the WEO debt path; real-FX appreciation is an explicit 0% calculation assumption; and the foreign-currency share comes from the DSA adapter or a disclosed missing-coverage fallback. At Reset, the amber path matches the WEO path. Moving any slider creates a user-defined scenario while the blue WEO baseline stays fixed.
-
-The chart does not display uncertainty or stress bands. The prototype does not contain the forecast-error or variance-covariance evidence needed to support them.
-
-## How to run
+## Run and verify
 
 ```bash
-cd debt-projection-tool-v2
-npm install         # or: ln -s ../ddt-explorer/node_modules ./node_modules (faster)
-npm run dev         # → http://localhost:5173
-npm run build       # → dist/ ready for static deploy
+npm install --legacy-peer-deps
+npm run dev
+npm run test -- --run
+npm run build
+npm run preview
 ```
 
-## Layout
+The deployed app is [Debt Projection Tool](https://teal-insights.github.io/debt-projection-tool-v2/). A push or merge to `main` automatically deploys GitHub Pages. Every public branch push or pull request also publishes repository content; follow the approval rules before publishing a prepared candidate. See [DEPLOY.md](DEPLOY.md).
 
-```
-debt-projection-tool-v2/
-├── README.md                        # this file
-├── package.json                     # name: debt-projection-tool-v2, version: 2.0.0
-├── vite.config.ts                   # inherited from v1
-├── index.html                       # title: "Debt Projection Tool — Version 2"
-├── src/
-│   ├── App.tsx                      # v2-specific: builds baseline from WEO, filters null-r countries
-│   ├── data/
-│   │   └── countries.json           # 189 economies × 5 indicators + WEO baseline projection
-│   ├── engine/                      # deterministic debt identity and decomposition
-│   ├── narratives/                  # scenario explanations
-│   ├── components/                  # chart, sliders, provenance notes, methodology
-│   └── styles/
-└── data/                            # raw WEO sources (audit)
-    ├── weo-latest-base.json         # equivalent of src/data/countries.json
-    ├── weo_latest.xlsx              # raw WEO download
-    └── weo-extract-caveats.txt
+## Source and reproducibility
+
+The [official IMF full database](https://data.imf.org/en/datasets/IMF.RES:WEO) links the [frozen October 2026 workbook](https://data.imf.org/-/media/iData/External-Storage/Documents/0FA3DC49A04D446E9D69DBEB29979E1C/en/WEOOct2026all.xlsx). It was retrieved on 16 October 2026. The workbook is 5,480,592 bytes and its SHA-256 is:
+
+```text
+2aa4f70a05931197b41ed7e0202dc56eee8d816858ac14521e4f8f5dbc38696c
 ```
 
-## Dataset (src/data/countries.json)
+The frozen bytes and source record live in `data/weo/2026-10/`. The original `data/weo_latest.xlsx` path deliberately retains the **April 2026** workbook. The untouched accepted April app extract, base extract and caveats are archived under `data/weo/2026-04/`; they are verification fixtures, not the active dataset. `src/data/countries.json` and `data/weo-latest-base.json` are the active generated October extracts.
 
-189 economies from WEO April 2026 (197 in WEO; 8 dropped for missing 2025 debt-to-GDP). The app's six-year completeness check retains 170 economies with every required yearly input and a 2026–2031 baseline path; the others are filtered out at load.
+The extractor enforces Python **3.12.14** and pinned `openpyxl==3.1.5`. From the repository root, install the dependency in a local environment and reproduce the active artifacts:
 
-Per country:
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install openpyxl==3.1.5
+.venv/bin/python scripts/extract-weo.py \
+  --source data/weo/2026-10/WEOOct2026all.xlsx \
+  --expected-sha256 2aa4f70a05931197b41ed7e0202dc56eee8d816858ac14521e4f8f5dbc38696c \
+  --vintage 2026-10 \
+  --output-dir . \
+  --previous data/weo/2026-04/countries.json \
+  --fx-share src/data/fx-share.json
+```
 
-- `historical`: 2022–2025 debt-to-GDP from WEO `GGXWDG_NGDP`
-- `startingDebtPct`: 2025 (= last historical entry)
-- `baselineYear`: 2026
-- `baselineProjection`: WEO's own debt-to-GDP path 2026–2031 (drawn as the blue baseline line)
-- `defaults.realGdpGrowth`: WEO `NGDP_RPCH` at 2026
-- `defaults.primaryBalance`: WEO `GGXONLB_NGDP` at 2026
-- `defaults.realInterestRate`: implicit (back-solved from WEO debt path at 2026; the standup's defensible approach)
-- `defaults.realFxAppreciation`: 0 (WEO doesn't publish forward; curate in v3)
-- `defaults.fcuShare`: sourced from the adjudicated DSA FX-share dataset where available (TEA-880). `src/data/fx-share.json` is generated by `npm run build:fx-share` from `data/fx-share/proposed-corrected-dataset.csv`, a verbatim copy of the TEA-878 adjudication package (167 countries; sha256-locked in the build script). Source loading records an observation or missing coverage; it never converts a gap into 0. A separate default transform applies a tagged 0% calculation fallback for missing coverage so the model can run. The state remains attached to the country, so a sourced observed zero, missing coverage, the fallback, and a user-defined slider path stay distinct in downstream copy. Provenance (definition basis, debt perimeter, report URL/page/table) rides along per country.
+`npm run build:weo` runs the same command using `python3`; activate the environment first. To check reproducibility without replacing active files, run the extractor into two empty output directories and compare the generated files byte for byte. Parsing reads only the `Countries` sheet, checks the exact header schema, identities, units and source SHA, preserves explicit missing cells as null, and rejects unexpected tokens or nonfinite values. The generated coverage/revision ledger explains excluded countries, renames, changed inputs and FX-share joins. No source rows are manually patched.
 
-Every input note preserves two independent facts: the origin of Reset (`published`, `derived`, `assumption`, or the DSA-specific source/fallback states) and whether the current path is still at Reset or is user-defined.
+## Inputs and Reset
 
-Spot-check (implicit r values, % per year):
+All input rates are in percent: `2.5` means 2.5%. Debt and the primary balance are percentages of GDP. A positive primary balance is a surplus and subtracts from debt.
 
+- `historical`, `startingDebtPct` and `baselineProjection` use published `GGXWDG_NGDP`.
+- Growth uses published `NGDP_RPCH`; the primary balance uses published `GGXONLB_NGDP`.
+- For each projection year, the effective real rate is derived as `r_pct = (((debt_t + primaryBalance_t) * (1 + growth_t/100) / debt_(t-1)) - 1) * 100`. It is an algebraic reconciliation residual that may absorb inflation, valuation, stock-flow adjustments and omitted effects. It is not an observed borrowing cost.
+- A zero or missing prior debt value cannot identify this rate. Missing required inputs or rates outside the inclusive [-20%, +50%] guard remain null and make the country unavailable in the selector. Nonfinite values and invalid growth denominators are also excluded.
+- Real exchange-rate appreciation begins at an explicit 0% calculation assumption.
+- Foreign-currency shares use the unchanged, adjudicated DSA adapter. An observed zero, missing source coverage, a tagged 0% calculation fallback and a user-defined path remain distinct.
 
-| Country        | g 2026 | pb 2026 | r 2026 (implicit) |
-| -------------- | ------ | ------- | ----------------- |
-| United States  | +2.32  | −3.67   | **+0.86**         |
-| United Kingdom | +0.80  | −1.23   | **+0.81**         |
-| Japan          | +0.72  | −1.74   | **−1.19**         |
-| Greece         | +1.80  | +3.78   | **−1.68**         |
-| Mexico         | +1.64  | +1.60   | **+5.81**         |
-| Türkiye        | +3.37  | −0.34   | **+10.95**        |
-| Germany        | +0.79  | −2.83   | **−1.06**         |
+The blue baseline is WEO's published debt path. Reset uses year-varying defaults, including full-precision derived rates, so the actual engine reproduces that baseline within 1e-9 percentage points for every selectable economy. This agreement holds by construction; it does not independently validate WEO forecasts. An edit changes the scenario while preserving its Reset provenance. Display rounding never reenters calculations. No uncertainty or stress bands are estimated.
+
+A separate precision repair preceded the October refresh: April derived rates had been rounded to three decimals, producing maximum Reset drift of 0.001713935071 percentage points. Recomputing only those rates at full precision preserved every source observation, null and eligibility decision, and reduced the maximum drift below 1e-9. The archived accepted April fixtures retain their original bytes.
+
+Independent published-source spot checks for the October workbook:
+
+| Economy | Debt 2025 | Growth 2026 | Primary balance 2026 | Debt 2026 |
+| --- | ---: | ---: | ---: | ---: |
+| United States | 124.377 | 2.328 | -4.924 | 126.790 |
+| United Kingdom | 102.056 | 1.270 | -1.148 | 101.975 |
+| Brazil | 93.329 | 2.182 | -0.339 | 97.010 |
+
+## Data and application contracts
+
+`src/countryData.ts` owns strict six-year eligibility, the DSA transform, lookup fallback and fresh Reset arrays. App initialization, country changes and Reset all use this production path. Vintage, source URL and coverage displayed in the app come from the active imported data. Slider source links deliberately open **latest** IMF DataMapper series; the methodology links the **exact frozen** workbook separately.
+
+`tests/countryData.test.tsx` exercises every selectable economy through the production loader, FX adapter and actual TypeScript engine. It checks exact year boundaries, scalar/yearly agreement, finite outputs, Reset restoration, the independently audited 169-country roster and independent USA/GBR/BRA source anchors. Existing source-transparency and FX-share tests retain the published/derived/assumed/missing-coverage distinctions.
+
+`src/data/fx-share.json` is generated by `npm run build:fx-share` from `data/fx-share/proposed-corrected-dataset.csv`. The build script locks the adjudicated 167-country input hash. This refresh does not change that dataset or adapter. Source details and the per-country debt perimeter continue to travel with every reviewed value.
+
+See `docs/weo-2026-10/` for the source audit, Council review records and validation evidence. The private website's linked tool-card text is a separate deployment from the public app.

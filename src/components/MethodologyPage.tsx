@@ -1,3 +1,7 @@
+import {
+  WEO_METADATA, WEO_VINTAGE_DATE, WEO_DATASET_URL,
+  SELECTABLE_COUNTRIES, FX_SHARE_COVERAGE,
+} from '../countryData';
 import { useEffect, useState } from 'react';
 import reubenPhoto from '../assets/profiles/reuben_ti.jpeg';
 import ltePhoto from '../assets/profiles/teal_ti.jpeg';
@@ -239,9 +243,9 @@ export function MethodologyPage({ onReturnToTool }: Props) {
           (via Wayback Machine — the live ig.ft.com page is no longer up).
           v1 matches the FT 2014 article exactly using its bundled IMF WEO
           October 2014 data. v2 retains the same core debt-dynamics identity,
-          uses the fixed IMF WEO April 2026 vintage, and displays the 170
-          economies with complete six-year inputs and debt paths from the 189
-          economies in the extract.
+          uses the fixed {WEO_METADATA.source_vintage} vintage, and displays the{' '}
+          {SELECTABLE_COUNTRIES.length} economies with complete six-year inputs
+          and debt paths from the {WEO_METADATA.country_count} economies in the extract.
         </p>
       </section>
 
@@ -289,11 +293,11 @@ export function MethodologyPage({ onReturnToTool }: Props) {
             formula (e.g. 3% = 0.03).
           </li>
           <li>
-            <InlineMath tex="r_t" /> — effective real interest rate paid on
-            the outstanding debt stock during year <InlineMath tex="t" />, in
-            percent. "Effective" because it is the weighted average across
-            all instruments in the debt portfolio; "real" because inflation
-            has already been netted out.
+            <InlineMath tex="r_t" /> — model-implied effective real interest rate
+            during year <InlineMath tex="t" />, in percent. At Reset it is an
+            algebraic reconciliation residual, not an observed borrowing cost.
+            It may absorb inflation, valuation and stock-flow effects that the
+            simplified identity does not model separately.
           </li>
           <li>
             <InlineMath tex="pb_t" /> — primary budget balance over year{' '}
@@ -330,17 +334,21 @@ export function MethodologyPage({ onReturnToTool }: Props) {
         <h2>Data sources</h2>
         <ul>
           <li>
-            <strong>Fixed WEO vintage.</strong> v2 uses IMF World Economic
-            Outlook April 2026 data. For reproducibility, the build retains the{' '}
+            <strong>Fixed WEO vintage.</strong> v2 uses {WEO_METADATA.source_vintage}
+            {' '}data, retrieved {WEO_METADATA.extracted_date}. For reproducibility,
+            the build retains the{' '}
             <a
-              href="https://data.imf.org/-/media/iData/External-Storage/Documents/2F78EE59F79143A7921E5E203D3AAA80/en/WEOApr2026all.xlsx"
+              href={WEO_METADATA.extracted_from}
               target="_blank"
               rel="noopener noreferrer"
             >
-              exact April 2026 workbook
+              exact {WEO_VINTAGE_DATE} workbook
             </a>
-            . The interface links each published default to the selected
-            country's IMF DataMapper page.
+            . The source is the{' '}
+            <a href={WEO_DATASET_URL} target="_blank" rel="noopener noreferrer">
+              IMF full database
+            </a>. Links under the sliders open the selected country's latest IMF DataMapper
+            series, which may advance beyond this frozen workbook vintage.
           </li>
           <li>
             <strong>Published WEO series.</strong> Pre-2026 and baseline
@@ -381,9 +389,9 @@ export function MethodologyPage({ onReturnToTool }: Props) {
             DSF) and the Sovereign Risk and Debt Sustainability Framework for
             Market Access Countries (MAC SRDSF). The 21 July 2026 v0.1.1
             snapshot contains 167 reviewed values: 64 of 68 LIC DSF countries
-            and 103 of 123 MAC SRDSF countries. Among the 170 economies shown
-            in this tool, 152 have a reviewed value and 18 have missing source
-            coverage. Every sourced value carries its IMF report URL, page,
+            and 103 of 123 MAC SRDSF countries. Among the {SELECTABLE_COUNTRIES.length}
+            {' '}economies shown in this tool, {FX_SHARE_COVERAGE.observed} have a
+            reviewed value and {FX_SHARE_COVERAGE.missing} have missing source coverage. Every sourced value carries its IMF report URL, page,
             table or figure, reference year, definition basis, and debt
             perimeter. Those details appear under the slider.
           </li>
@@ -400,8 +408,10 @@ export function MethodologyPage({ onReturnToTool }: Props) {
             WEO's debt path, using WEO real GDP growth and primary balance and
             the explicit 0% real-exchange-rate assumption. This is a
             model-implied calibration value, not a published WEO observation.
-            It can absorb stock-flow adjustments and other movements that the
-            simplified identity does not model separately.
+            It can absorb inflation, valuation, stock-flow adjustments and other
+            movements that the simplified identity does not model separately.
+            Agreement at Reset holds by construction and does not independently
+            validate the WEO forecast.
           </li>
           <li>
             <strong>Real exchange-rate appreciation is assumed.</strong> WEO

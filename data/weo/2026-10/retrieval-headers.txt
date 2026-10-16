@@ -1,0 +1,18 @@
+HTTP/2 200 
+content-type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+content-security-policy: frame-ancestors 'self'
+x-frame-options: SAMEORIGIN
+x-download-options: noopen
+x-content-type-options: nosniff
+referrer-policy: same-origin
+x-xss-protection: 1
+pragma: no-cache
+x-correlation-id: 56a49ee6-e0ad-44d2-a7af-96df7b39bb23
+content-disposition: attachment; filename="WEOOct2026all.xlsx"
+cache-control: no-cache, no-store
+expires: Fri, 16 Oct 2026 16:38:03 GMT
+date: Fri, 16 Oct 2026 16:38:03 GMT
+alt-svc: h3=":443"; ma=93600
+strict-transport-security: max-age=31536000
+akamai-grn: 0.d0403617.1792168680.9026477
+

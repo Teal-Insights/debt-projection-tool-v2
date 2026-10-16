@@ -1,3 +1,4 @@
+import { WEO_METADATA } from '../countryData';
 import tealInsightsLogo from '../assets/logos/teal_insights_logo_transparent.svg';
 import natureFinanceLogo from '../assets/logos/nature_finance_logo.svg';
 
@@ -41,7 +42,7 @@ export function Footer() {
         <div className="app__footer-brand-meta">
           <span className="app__footer-tagline">Sovereign Debt Toolkit</span>
           <span className="app__footer-data">
-            Data · IMF World Economic Outlook · April 2026
+            Data · {WEO_METADATA.source_vintage}
           </span>
         </div>
       </div>

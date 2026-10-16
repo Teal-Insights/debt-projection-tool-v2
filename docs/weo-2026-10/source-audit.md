@@ -1,0 +1,11 @@
+# October 2026 source audit
+
+The official IMF portal identifies the October 2026 full WEO database. The frozen workbook has 5,480,592 bytes and SHA-256 `2aa4f70a05931197b41ed7e0202dc56eee8d816858ac14521e4f8f5dbc38696c`. Retrieval was October 16, 2026 at 16:38:04 UTC. Country rows report publication and update at `2026-10-13T02:00:00Z`. The workbook file modification time is a separate fact.
+
+The April source reproduces all 1,842 independent comparisons against the accepted extraction. The three required series have stable country IDs and Percent/Units metadata. October has 197 country IDs and 44 indicators, totaling 8,668 rows. Countries with a 2025 debt anchor increase from 189 to 191. Full six-year eligibility decreases from 170 to 169. Selectable additions are BOL, LKA, SMR and ZMB. Removals are ALB, KWT, SDN, SEN and SSD. LBY, LKA and WBG gain a source anchor, while VEN loses one. NRU becomes Naoero in the source. KOS and SRB remain distinct.
+
+Senegal loses all six forecast-year inputs. Albania primary balance is 0.25 in 2026 and missing thereafter. No values are carried forward. Latest-actual metadata remains specific to each series and retains fiscal-year strings. Japan debt latest actual is 2024 while its growth latest actual is 2025. Libya growth latest actual is 2019 while debt latest actual is 2025. The pre-2026 chart section is a modeling window and can contain estimates and projections.
+
+Material source revisions include Sudan 2026 debt from 169.078 to 334.411, Kuwait 2026 growth from -0.561 to -16.740, and Kuwait primary balance from -0.990 to -17.721. The 2025 debt anchors change as follows: Central African Republic 61.818 to 42.562, Malawi 78.365 to 96.563, Sudan 187.557 to 204.399, and Zambia 86.004 to 100.582. The official appendix reports Central African Republic rebasing. This audit does not attribute every changed figure to that event. These are published vintage revisions. No source rows were patched.
+
+The arithmetic precision repair is a separate commit using the accepted April source, equation and inclusive pre-round rate bounds. It changes no eligibility or null states. Full precision reduces the prior maximum Reset drift from 0.001713935071 percentage points to 8.53e-14 percentage points. Reset agreement is an algebraic construction and does not independently validate IMF forecasts.

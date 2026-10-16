@@ -1,0 +1,17 @@
+{
+  "reviewed_plan_revision": 2,
+  "reviewed_packet_sha256": "552d5c012f70f0e205aad5eb049d4dff04fbdd8aa450b9eec91267bf2f401687",
+  "accepted_plan_revision": 3,
+  "accepted_plan_sha256": "b191019ae32e328283e2fd4e4ce260e1f13a8d2dfbc001bbfbb65b566d01d4dd",
+  "verdict": "pass_with_conditions_addressed",
+  "seats": [
+    "Claude Opus 5.5",
+    "GPT-6-Astra",
+    "Gemini 4 Argon High"
+  ],
+  "review_outputs": {
+    "claude": "bc5629f0c0ef3326b3aa1a0bdf9d92d00b57655cf32e632c5bf5a369576b4267",
+    "codex": "daf9ad172f59756a8dc8e6a0281c6a65456ca5ef2f2eb627395dadfab5155bae",
+    "gemini": "07d1ea60acab9e64d71e60a2c6ea2e80415ee9b38316a0ad0f04a3df141f4738"
+  }
+}

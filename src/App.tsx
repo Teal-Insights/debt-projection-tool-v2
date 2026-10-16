@@ -4,14 +4,13 @@ import type {
   CountryState,
   RecomputeResult,
   SliderKey,
-  SliderValues,
   YearlySliders,
 } from './engine';
-import countriesData from './data/countries.json';
+import { getFxShareDefault } from './fxShare';
 import {
-  applyFxShareDefault as applyFxShareDefaultToCountry,
-  getFxShareDefault,
-} from './fxShare';
+  SELECTABLE_COUNTRIES as COUNTRIES, HORIZON_YEARS, WEO_METADATA,
+  buildInitialSliders, getCountry,
+} from './countryData';
 import { FxShareFootnote } from './components/FxShareFootnote';
 import { InputProvenanceNote } from './components/InputProvenanceNote';
 import { CountrySelector } from './components/CountrySelector';
@@ -22,94 +21,6 @@ import { Footer } from './components/Footer';
 import { MethodologyPage } from './components/MethodologyPage';
 import { getWeoDataMapperUrl } from './inputProvenance';
 import tealMark from './assets/logos/teal_insights_mark.svg';
-
-/**
- * v2 ships the IMF WEO April 2026 dataset. Growth and primary-balance defaults
- * are published WEO series; `realInterestRate` is back-solved from the WEO debt
- * path; real-FX appreciation is an explicit 0% assumption; and FX-share
- * defaults are added by the provenance-aware DSA adapter below.
- *
- * Some countries arrive from WEO with missing inputs (e.g. Afghanistan,
- * Lebanon, Venezuela) — filter them at load time so the dropdown only shows
- * countries the engine can project cleanly.
- */
-type RawCountry = Omit<CountryState, 'defaults' | 'yearlyDefaults'> & {
-  defaults: { [K in keyof SliderValues]: number | null };
-  yearlyDefaults?: { [K in keyof YearlySliders]: Array<number | null> };
-};
-type CountriesFile = {
-  _meta?: unknown;
-  countries: RawCountry[];
-};
-
-const HORIZON_YEARS = 6;
-// WEO April 2026 publishes annual projections through 2031, so baselineYear
-// (2026) + 6 horizon years lands exactly on the last published WEO year.
-
-/**
- * v2 ships per-year defaults sourced verbatim from WEO. To keep the dropdown
- * clean, filter out countries where any year's input is null (engine would
- * project NaN). This is stricter than the scalar-defaults filter v1 used.
- */
-function isFullyPopulated(c: RawCountry): c is RawCountry & { yearlyDefaults: YearlySliders } {
-  const yd = c.yearlyDefaults;
-  if (!yd) return false;
-  if ((c.baselineProjection?.length ?? 0) < HORIZON_YEARS) return false;
-  const keys: (keyof YearlySliders)[] = [
-    'realGdpGrowth',
-    'realInterestRate',
-    'primaryBalance',
-    'realFxAppreciation',
-    'fcuShare',
-  ];
-  return keys.every(k => {
-    const arr = yd[k];
-    return Array.isArray(arr) && arr.length === HORIZON_YEARS && arr.every(v => v !== null);
-  });
-}
-
-/**
- * TEA-880: resolve source coverage separately from the numerical model
- * default. Observations, including observed 0 percent values, retain their
- * provenance. Missing coverage stays null at the source boundary, then a
- * tagged 0 percent calculation fallback is applied to the scalar default,
- * per-year path, and opening stock so the engine can run.
- */
-function applyFxShareDefault(c: CountryState): CountryState {
-  return applyFxShareDefaultToCountry(c, getFxShareDefault(c.iso));
-}
-
-const COUNTRIES: CountryState[] = (
-  (countriesData as CountriesFile).countries.filter(
-    isFullyPopulated,
-  ) as unknown as CountryState[]
-).map(applyFxShareDefault);
-
-/**
- * Build the initial YearlySliders for a country. Prefer the WEO-sourced
- * per-year defaults (so the engine's path matches WEO exactly at defaults);
- * fall back to expanding the scalar defaults uniformly for countries that
- * don't have yearlyDefaults (none in v2's filtered set, but defensive).
- */
-function buildInitialSliders(country: CountryState): YearlySliders {
-  if (country.yearlyDefaults) {
-    return {
-      realGdpGrowth: [...country.yearlyDefaults.realGdpGrowth],
-      realInterestRate: [...country.yearlyDefaults.realInterestRate],
-      primaryBalance: [...country.yearlyDefaults.primaryBalance],
-      realFxAppreciation: [...country.yearlyDefaults.realFxAppreciation],
-      fcuShare: [...country.yearlyDefaults.fcuShare],
-    };
-  }
-  const fill = (v: number) => Array.from({ length: HORIZON_YEARS }, () => v);
-  return {
-    realGdpGrowth: fill(country.defaults.realGdpGrowth),
-    realInterestRate: fill(country.defaults.realInterestRate),
-    primaryBalance: fill(country.defaults.primaryBalance),
-    realFxAppreciation: fill(country.defaults.realFxAppreciation),
-    fcuShare: fill(country.defaults.fcuShare),
-  };
-}
 
 /**
  * v2-specific baseline: the chart's "baseline" line is WEO's own published
@@ -151,7 +62,7 @@ function buildWeoBaselineResult(country: CountryState): RecomputeResult {
 export default function App() {
   const [countryIso, setCountryIso] = useState<string>(COUNTRIES[0].iso);
   const country = useMemo<CountryState>(
-    () => COUNTRIES.find(c => c.iso === countryIso) ?? COUNTRIES[0],
+    () => getCountry(countryIso),
     [countryIso],
   );
   const fxShareDefault =
@@ -201,7 +112,7 @@ export default function App() {
     });
   };
 
-  const resetSliders = () => setSliders(defaultSliders);
+  const resetSliders = () => setSliders(buildInitialSliders(country));
 
   // Top-level navigation. The methodology lives as a sibling view to the tool
   // (tab-style), not a modal overlay — a stakeholder can deep-link straight to
@@ -297,12 +208,13 @@ export default function App() {
       <aside className="app__callout" role="note" aria-label="About this prototype">
         <span className="app__callout-label">Prototype</span>
         <p className="app__callout-text">
-          Start with reasonable, adjustable defaults and clear provenance.
-          IMF WEO April 2026 supplies growth and the primary balance; the
+          Start with reasonable, adjustable defaults and clear provenance.{' '}
+          {WEO_METADATA.source_vintage} supplies growth and the primary balance; the
           effective real interest rate is derived from its debt path; IMF DSAs
           supply foreign-currency debt shares where available; and real
           exchange-rate appreciation starts from an explicit 0% assumption.
-          These are starting points, not recommended forecasts.{' '}
+          These are starting points, not recommended forecasts. The selector offers{' '}
+          {COUNTRIES.length} economies with complete 2026–2031 inputs.{' '}
           <button
             type="button"
             className="app__callout-link app__callout-button"
@@ -353,7 +265,7 @@ export default function App() {
               {/* v2 slider ranges tightened around what's realistic for the
                   WEO universe (Jun 2026 standup feedback — Yves: "they're not
                   going to grow 14%"). Ranges now sit roughly at p1/p99 of the
-                  observed WEO baseline distribution across 170 economies,
+                  observed WEO baseline distribution in the original extract,
                   plus headroom. Step stays at 0.1pp = 10 basis points,
                   finer than Yves's 25bps target. A handful of exotic
                   outliers (e.g. Suriname growth, Kuwait rates) will have
@@ -374,10 +286,11 @@ export default function App() {
                   <InputProvenanceNote
                     kind="published"
                     defaultTitle="Published WEO default"
-                    defaultDetail="IMF WEO April 2026 real GDP growth (NGDP_RPCH), 2026–2031."
+                    defaultDetail={`${WEO_METADATA.source_vintage} real GDP growth (NGDP_RPCH), 2026–2031.`}
                     values={sliders.realGdpGrowth}
                     defaultValues={defaultSliders.realGdpGrowth}
                     sourceUrl={getWeoDataMapperUrl('NGDP_RPCH', country.iso)}
+                    sourceLabel="Open latest IMF series"
                     onMethodology={() => setView('methodology')}
                   />
                 }
@@ -400,7 +313,7 @@ export default function App() {
                     values={sliders.realInterestRate}
                     defaultValues={defaultSliders.realInterestRate}
                     sourceUrl={getWeoDataMapperUrl('GGXWDG_NGDP', country.iso)}
-                    sourceLabel="Open WEO debt source"
+                    sourceLabel="Open latest IMF debt series"
                     methodologyLabel="See derivation"
                     onMethodology={() => setView('methodology')}
                   />
@@ -421,13 +334,14 @@ export default function App() {
                   <InputProvenanceNote
                     kind="published"
                     defaultTitle="Published WEO default"
-                    defaultDetail="IMF WEO April 2026 general government primary net lending/borrowing (GGXONLB_NGDP), 2026–2031."
+                    defaultDetail={`${WEO_METADATA.source_vintage} general government primary net lending/borrowing (GGXONLB_NGDP), 2026–2031.`}
                     values={sliders.primaryBalance}
                     defaultValues={defaultSliders.primaryBalance}
                     sourceUrl={getWeoDataMapperUrl(
                       'GGXONLB_NGDP',
                       country.iso,
                     )}
+                    sourceLabel="Open latest IMF series"
                     onMethodology={() => setView('methodology')}
                   />
                 }

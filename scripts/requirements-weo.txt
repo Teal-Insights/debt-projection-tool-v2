@@ -1,0 +1,2 @@
+# Reproducible extractor runtime: CPython 3.12.14
+openpyxl==3.1.5

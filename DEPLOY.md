@@ -96,13 +96,14 @@ guardrail against pushing broken builds directly to `main`.
 
 ## Updating the dataset later
 
-When IMF publishes a new WEO vintage (April 2027, October 2026, etc.):
+1. Freeze the official full workbook and its retrieval/provenance record under a vintage-specific path. Preserve earlier raw sources, accepted extracts and verification fixtures.
+2. Reproduce the extract using the explicit source path and SHA-256. `npm run build:weo` reproduces the current October 2026 vintage; see `README.md` for the full command.
+3. Keep active source metadata, extracted values, app copy and coverage in agreement. The app reads vintage, source URL and counts from the imported data.
+4. Run data checks, every-country engine Reset checks, existing application tests, the production build and browser smoke checks.
+5. Complete independent Council plan and final-diff reviews. Keep all candidates local until the required publication approval. Any branch push or PR publishes content in this public repository.
+6. After authorization, merge or push the reviewed revision to `main`; the workflow deploys it. Verify the live source vintage, representative selections, slider edits and Reset. Re-download the official source before publication and stop if its SHA differs from the frozen bytes.
 
-1. Re-run the extraction (see `data/` folder + the engineering notes in
-   `README.md`)
-2. Replace `src/data/countries.json`
-3. Update `_meta.source_vintage` and `_meta.extracted_date`
-4. Push to `main` — the workflow auto-deploys the refreshed dataset
+The October refresh preserves `data/weo_latest.xlsx` as the legacy April workbook. The active frozen October workbook is `data/weo/2026-10/WEOOct2026all.xlsx`. Roll back by reverting the refresh revision and rebuilding from the preserved prior source and extract. The linked website card has a separate publication and rollback.
 
 ## Troubleshooting
 

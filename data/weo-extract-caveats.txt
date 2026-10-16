@@ -1,20 +1,34 @@
-AFG (Afghanistan, Islamic Republic of): missing NGDP_RPCH for 2026
-AFG (Afghanistan, Islamic Republic of): missing GGXONLB_NGDP for 2026
-ECU (Ecuador): missing GGXONLB_NGDP for 2026
-DROPPED ERI (Eritrea, The State of): no GGXWDG_NGDP for 2025
-LBN (Lebanon): missing NGDP_RPCH for 2026
-LBN (Lebanon): missing GGXONLB_NGDP for 2026
-DROPPED LBY (Libya): no GGXWDG_NGDP for 2025
-DROPPED LKA (Sri Lanka): no GGXWDG_NGDP for 2025
-DROPPED MAC (Macao Special Administrative Region, People's Republic of China): no GGXWDG_NGDP for 2025
-NRU (Nauru, Republic of): missing GGXONLB_NGDP for 2026
-PLW (Palau, Republic of): missing GGXONLB_NGDP for 2026
-SGP (Singapore): missing GGXONLB_NGDP for 2026
-DROPPED SOM (Somalia): no GGXWDG_NGDP for 2025
-DROPPED SYR (Syrian Arab Republic): no GGXWDG_NGDP for 2025
-TKM (Turkmenistan): missing GGXONLB_NGDP for 2026
-TWN (Taiwan Province of China): missing GGXONLB_NGDP for 2026
-VEN (Venezuela, República Bolivariana de): missing GGXONLB_NGDP for 2026
-DROPPED WBG (West Bank and Gaza): no GGXWDG_NGDP for 2025
-WSM (Samoa): missing GGXONLB_NGDP for 2026
-DROPPED YEM (Yemen, Republic of): no GGXWDG_NGDP for 2025
+IMF WEO October 2026; source SHA256 2aa4f70a05931197b41ed7e0202dc56eee8d816858ac14521e4f8f5dbc38696c
+197 source economies; 191 have a 2025 debt anchor; 169 selectable for 2026–2031.
+Pre-2026 values include estimates; raw latest-actual metadata is retained per series in coverage-ledger.json.
+Derived r is a reconciliation residual, not an observed rate; inclusive [-20,+50] guard precedes serialization.
+Legacy data/weo_latest.xlsx remains the April 2026 workbook; the current frozen source is explicitly vintage-named.
+EXCLUDED AFG (Afghanistan, Islamic Republic of): incomplete_published_debt_projection, missing_input
+EXCLUDED ALB (Albania): missing_input
+EXCLUDED BRN (Brunei Darussalam): out_of_range
+EXCLUDED ECU (Ecuador): incomplete_published_debt_projection, missing_input
+EXCLUDED ERI (Eritrea, The State of): missing_2025_debt_anchor, missing_input
+EXCLUDED HKG (Hong Kong Special Administrative Region, People's Republic of China): out_of_range
+EXCLUDED KIR (Kiribati): out_of_range
+EXCLUDED KWT (Kuwait): out_of_range
+EXCLUDED LBN (Lebanon): incomplete_published_debt_projection, missing_input
+EXCLUDED LBY (Libya): out_of_range
+EXCLUDED LIE (Liechtenstein, Principality of): out_of_range
+EXCLUDED MAC (Macao Special Administrative Region, People's Republic of China): missing_2025_debt_anchor, missing_input
+RENAMED NRU: Nauru, Republic of -> Naoero, Republic of
+EXCLUDED NRU (Naoero, Republic of): missing_input
+EXCLUDED PLW (Palau, Republic of): missing_input
+EXCLUDED SDN (Sudan): out_of_range
+EXCLUDED SEN (Senegal): incomplete_published_debt_projection, missing_input
+EXCLUDED SGP (Singapore): missing_input
+EXCLUDED SOM (Somalia): missing_2025_debt_anchor, missing_input
+EXCLUDED SSD (South Sudan, Republic of): out_of_range
+EXCLUDED SYR (Syrian Arab Republic): missing_2025_debt_anchor, missing_input
+EXCLUDED TKM (Turkmenistan): missing_input
+EXCLUDED TLS (Timor-Leste, Democratic Republic of): out_of_range
+EXCLUDED TUV (Tuvalu): out_of_range
+EXCLUDED TWN (Taiwan Province of China): missing_input
+EXCLUDED VEN (Venezuela, República Bolivariana de): missing_2025_debt_anchor, missing_input
+EXCLUDED WBG (West Bank and Gaza): incomplete_published_debt_projection, missing_input
+EXCLUDED WSM (Samoa): missing_input
+EXCLUDED YEM (Yemen, Republic of): missing_2025_debt_anchor, missing_input

@@ -71,7 +71,7 @@ export interface CountryState {
   historicalFcuShare?: number;
   /**
    * Year-by-year debt-to-GDP projection published by the WEO, from baselineYear
-   * through the last projection year (e.g., 2026–2031 for WEO April 2026). v2
+   * through the last projection year (e.g., 2026–2031 for WEO 2026 vintages). v2
    * draws this as the chart's baseline line directly — the user's projection
    * line (engine output) is then compared against this WEO-published path.
    */

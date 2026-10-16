@@ -1,0 +1,54 @@
+{
+  "source_vintage": "IMF WEO October 2026",
+  "source_sha256": "2aa4f70a05931197b41ed7e0202dc56eee8d816858ac14521e4f8f5dbc38696c",
+  "active_json_sha256": "f1d2c8179264a0eb7efe0460d315adfcaf385b28e9aab1de7036acb32964f32d",
+  "python_tests_passed": 9,
+  "april_reproduction_comparisons_passed": 1842,
+  "october_builds_byte_identical": true,
+  "typescript_tests_passed": 207,
+  "all_selectable_countries_actual_engine_reset_tested": 169,
+  "npm_build": "passed",
+  "fx_share_rebuild": "byte unchanged",
+  "preserved_files": [
+    "src/engine/*",
+    "src/fxShare.ts",
+    "src/data/fx-share.json",
+    "data/fx-share/*",
+    "data/weo_latest.xlsx"
+  ],
+  "browser": {
+    "production_preview": true,
+    "displayed_october_and_169": true,
+    "dropdown_count": 169,
+    "representative_countries": [
+      "USA",
+      "JPN",
+      "LKA",
+      "ABW"
+    ],
+    "usa_start_2025_pct": 124.377,
+    "usa_end_2031_pct": 145.033,
+    "usa_growth_drag": "scenario changes; baseline remains145.0 displayed",
+    "reset": "restores baseline match and clears user-defined state",
+    "removed_ALB": "no selectable option",
+    "added_LKA": "selectable and Reset matches",
+    "missing_FX_ABW": "disclosed fallback with no observed-zero claim",
+    "observed_zero_USA": "disclosed observed-zero state",
+    "historical_boundary": "pre2026 mixed actual/estimate/projection disclosure preserved",
+    "methodology_source_url": "exact October workbook and separate latest DataMapper labels",
+    "console_errors_or_warnings": 0,
+    "relative_assets": "rendered successfully"
+  },
+  "website": {
+    "base": "705e837",
+    "candidate": "bba1b847793326dfc35d9ff9eff4dd6ee3c8bd9b",
+    "change": "one card sentence170/April to169/October",
+    "build": "passed11routes",
+    "em_dashes": 0,
+    "TEAL_placeholders": 0,
+    "self_hosted_font": "S\u00f6hne rendered; fonts remain private same-origin",
+    "console_errors_or_warnings": 0,
+    "live_form_post": "held for publication-stage checks; no form sent"
+  },
+  "publication": "candidate local only; no public branch push, PR, main push or deploy"
+}
