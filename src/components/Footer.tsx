@@ -41,6 +41,7 @@ export function Footer() {
         </a>
         <div className="app__footer-brand-meta">
           <span className="app__footer-tagline">Sovereign Debt Toolkit</span>
+          <span>A SovTech tool, built by Teal Insights and commissioned by NatureFinance.</span>
           <span className="app__footer-data">
             Data · {WEO_METADATA.source_vintage}
           </span>

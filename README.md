@@ -1,5 +1,7 @@
 # Debt Projection Tool, Version 2
 
+A SovTech tool, built by Teal Insights and commissioned by NatureFinance.
+
 A React app using the fixed **IMF WEO October 2026** full database. It retains the FT 2014 debt-dynamics identity, traceable defaults and deterministic scenarios. The source has 197 economies, the extract retains 191 with a 2025 debt anchor, and the six-year selector offers **169 economies** with complete required inputs and debt paths.
 
 The modeling windows remain unchanged: the pre-2026 WEO path covers 2022–2025, and the scenario and published baseline cover 2026–2031. Pre-2026 values may be actuals, estimates or projections. Their status varies by country and series; raw `LATEST_ACTUAL_ANNUAL_DATA` metadata is retained in `data/weo/2026-10/coverage-ledger.json` under each `countries` entry: match its lowercase `iso`, then read `latest_actual_raw[indicator]`, including fiscal-year strings and 0 for an entirely estimated series.
