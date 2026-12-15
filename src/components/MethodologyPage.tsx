@@ -75,7 +75,7 @@ function BlockMath({ tex }: { tex: string }) {
   return (
     <div
       className="methodology-page__math"
-      // eslint-disable-next-line react/no-danger
+      // eslint-disable-next-line no-restricted-syntax -- KaTeX renders the formula here.
       dangerouslySetInnerHTML={{ __html: html }}
     />
   );
@@ -91,7 +91,7 @@ function InlineMath({ tex }: { tex: string }) {
   return (
     <span
       className="methodology-page__math methodology-page__math--inline"
-      // eslint-disable-next-line react/no-danger
+      // eslint-disable-next-line no-restricted-syntax -- KaTeX renders the formula here.
       dangerouslySetInnerHTML={{ __html: html }}
     />
   );
